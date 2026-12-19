@@ -1,3 +1,4 @@
 'use strict';
 
-require('./dist/server.cjs');
+const bundled = require('./dist/server.cjs');
+module.exports = bundled.default || bundled;

@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import 'mongoose';
 import 'class-validator';
 import 'class-transformer';
-import { ValidationPipe } from '@nestjs/common';
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -29,11 +29,9 @@ function isAllowedOrigin(
   return false;
 }
 
-async function bootstrap(): Promise<void> {
+async function createNestApp(): Promise<INestApplication> {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService<EnvConfig, true>);
-
-  const port = configService.get('API_PORT', { infer: true });
   const corsOriginsRaw = configService.get('CORS_ORIGINS', { infer: true });
   const allowedOrigins = corsOriginsRaw
     .split(',')
@@ -107,8 +105,57 @@ async function bootstrap(): Promise<void> {
     // Skip Swagger UI static setup if swagger-ui-dist assets are unavailable in serverless bundles.
   }
 
+  const expressInstance = app.getHttpAdapter().getInstance() as {
+    set?: (setting: string, val: unknown) => void;
+  };
+  if (typeof expressInstance?.set === 'function') {
+    expressInstance.set('trust proxy', 1);
+  }
+
+  return app;
+}
+
+type RequestHandler = (req: Request, res: Response) => void;
+
+let cachedHandler: RequestHandler | null = null;
+let appInitPromise: Promise<RequestHandler> | null = null;
+
+async function getServerlessHandler(): Promise<RequestHandler> {
+  if (cachedHandler) {
+    return cachedHandler;
+  }
+  if (!appInitPromise) {
+    appInitPromise = createNestApp()
+      .then(async (app) => {
+        await app.init();
+        const instance = app.getHttpAdapter().getInstance() as RequestHandler;
+        cachedHandler = instance;
+        return instance;
+      })
+      .catch((error: unknown) => {
+        appInitPromise = null;
+        throw error;
+      });
+  }
+  return appInitPromise;
+}
+
+export default async function handler(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const instance = await getServerlessHandler();
+  instance(req, res);
+}
+
+async function bootstrap(): Promise<void> {
+  const app = await createNestApp();
+  const configService = app.get(ConfigService<EnvConfig, true>);
+  const port = configService.get('API_PORT', { infer: true });
   const listenPort = process.env.PORT ?? port;
   await app.listen(listenPort);
 }
 
-void bootstrap();
+if (!process.env.VERCEL) {
+  void bootstrap();
+}
