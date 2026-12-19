@@ -100,8 +100,12 @@ async function bootstrap(): Promise<void> {
     .setVersion('1.0')
     .addCookieAuth('access_token')
     .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  try {
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/docs', app, document);
+  } catch {
+    // Skip Swagger UI static setup if swagger-ui-dist assets are unavailable in serverless bundles.
+  }
 
   const listenPort = process.env.PORT ?? port;
   await app.listen(listenPort);

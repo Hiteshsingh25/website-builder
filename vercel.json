@@ -16,9 +16,9 @@
     },
     "backend": {
       "root": "apps/api",
-      "framework": "nestjs",
-      "entrypoint": "src/main.ts",
-      "buildCommand": "cd ../.. && pnpm --filter @website-builder/editor-schema --filter @website-builder/template-data build"
+      "framework": "node",
+      "entrypoint": "dist/server.cjs",
+      "buildCommand": "cd ../.. && pnpm turbo run build --filter=@website-builder/api..."
     }
   },
   "rewrites": [
