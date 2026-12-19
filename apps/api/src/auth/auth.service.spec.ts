@@ -33,7 +33,7 @@ describe('AuthService', () => {
     } as unknown as Response;
   }
 
-  it('registers a user, hashes password with Argon2id, and sets session cookies', async () => {
+  it('registers a user, hashes password with scrypt, and sets session cookies', async () => {
     const userId = new Types.ObjectId();
     const createdUser = {
       _id: userId,
@@ -75,7 +75,7 @@ describe('AuthService', () => {
 
     expect(result.user.email).toBe('alex@example.com');
     const createCall = (mockUsersService.create as jest.Mock).mock.calls[0][0];
-    expect(createCall.passwordHash).toMatch(/^\$argon2id\$/);
+    expect(createCall.passwordHash).toMatch(/^\$scrypt\$N=16384,r=8,p=1\$/);
     expect(res.cookie).toHaveBeenCalledTimes(2);
   });
 
@@ -112,6 +112,73 @@ describe('AuthService', () => {
     await expect(
       service.login(
         { email: 'missing@example.com', password: 'Password123!' },
+        createMockResponse(),
+      ),
+    ).rejects.toThrow(UnauthorizedException);
+  });
+
+  it('verifies scrypt password hashes on login and rejects mismatched passwords', async () => {
+    const userId = new Types.ObjectId();
+    let storedHash = '';
+    const mockUsersService = {
+      findByEmail: jest.fn(async () =>
+        storedHash
+          ? {
+              _id: userId,
+              name: 'Alex Morgan',
+              email: 'alex@example.com',
+              passwordHash: storedHash,
+              createdAt: new Date(),
+              updatedAt: new Date(),
+            }
+          : null,
+      ),
+      create: jest.fn(async (data: { passwordHash: string }) => {
+        storedHash = data.passwordHash;
+        return {
+          _id: userId,
+          name: 'Alex Morgan',
+          email: 'alex@example.com',
+          passwordHash: storedHash,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        };
+      }),
+      updateRefreshTokenHash: jest.fn().mockResolvedValue(undefined),
+      toPublicUser: jest.fn().mockReturnValue({
+        id: userId.toString(),
+        name: 'Alex Morgan',
+        email: 'alex@example.com',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      }),
+    } as unknown as UsersService;
+
+    const service = new AuthService(
+      mockUsersService,
+      mockJwtService,
+      mockConfigService,
+    );
+
+    await service.register(
+      {
+        name: 'Alex Morgan',
+        email: 'alex@example.com',
+        password: 'Password123!',
+      },
+      createMockResponse(),
+    );
+
+    const loginRes = createMockResponse();
+    const loginResult = await service.login(
+      { email: 'alex@example.com', password: 'Password123!' },
+      loginRes,
+    );
+    expect(loginResult.user.email).toBe('alex@example.com');
+
+    await expect(
+      service.login(
+        { email: 'alex@example.com', password: 'WrongPassword123!' },
         createMockResponse(),
       ),
     ).rejects.toThrow(UnauthorizedException);

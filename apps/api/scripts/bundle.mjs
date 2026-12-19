@@ -15,7 +15,6 @@ await build({
   sourcemap: false,
   minify: false,
   external: [
-    '@node-rs/argon2',
     '@nestjs/microservices',
     '@nestjs/microservices/*',
     '@nestjs/websockets',

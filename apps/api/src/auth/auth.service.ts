@@ -7,7 +7,6 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import { hash as argon2Hash, verify as argon2Verify } from '@node-rs/argon2';
 import type { CookieOptions, Response } from 'express';
 import type { EnvConfig } from '../config/env.validation';
 import { PublicUser, UsersService } from '../users/users.service';
@@ -262,16 +261,75 @@ export class AuthService {
   }
 
   private async hashSecret(raw: string): Promise<string> {
-    return argon2Hash(raw, {
-      algorithm: 2, // Argon2id
+    const salt = crypto.randomBytes(16).toString('base64');
+    const N = 16384;
+    const r = 8;
+    const p = 1;
+    const keyLen = 64;
+    const derivedKey = await this.deriveScryptKey(raw, salt, keyLen, {
+      N,
+      r,
+      p,
     });
+    return `$scrypt$N=${N},r=${r},p=${p}$${salt}$${derivedKey.toString('base64')}`;
   }
 
   private async verifySecret(hashed: string, raw: string): Promise<boolean> {
     try {
-      return await argon2Verify(hashed, raw);
+      const parts = hashed.split('$');
+      const [prefix, algo, paramPart, salt, expectedB64] = parts;
+      if (
+        parts.length !== 5 ||
+        prefix !== '' ||
+        algo !== 'scrypt' ||
+        !paramPart ||
+        !salt ||
+        !expectedB64
+      ) {
+        return false;
+      }
+      const paramEntries = new Map(
+        paramPart.split(',').map((kv) => {
+          const [k, v] = kv.split('=');
+          return [k ?? '', Number(v)] as const;
+        }),
+      );
+      const N = paramEntries.get('N');
+      const r = paramEntries.get('r');
+      const p = paramEntries.get('p');
+      const expected = Buffer.from(expectedB64, 'base64');
+      if (!N || !r || !p || expected.length === 0) {
+        return false;
+      }
+      const derivedKey = await this.deriveScryptKey(
+        raw,
+        salt,
+        expected.length,
+        { N, r, p },
+      );
+      if (derivedKey.length !== expected.length) {
+        return false;
+      }
+      return crypto.timingSafeEqual(derivedKey, expected);
     } catch {
       return false;
     }
+  }
+
+  private deriveScryptKey(
+    raw: string,
+    salt: string,
+    keyLen: number,
+    options: crypto.ScryptOptions,
+  ): Promise<Buffer> {
+    return new Promise((resolve, reject) => {
+      crypto.scrypt(raw, salt, keyLen, options, (err, derivedKey) => {
+        if (err) {
+          reject(err);
+          return;
+        }
+        resolve(derivedKey);
+      });
+    });
   }
 }
