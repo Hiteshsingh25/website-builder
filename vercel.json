@@ -17,7 +17,7 @@
     "backend": {
       "root": "apps/api",
       "framework": "node",
-      "entrypoint": "dist/server.cjs",
+      "entrypoint": "server.cjs",
       "buildCommand": "cd ../.. && pnpm turbo run build --filter=@website-builder/api..."
     }
   },
