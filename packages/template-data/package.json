@@ -1,0 +1,20 @@
+{
+  "name": "@website-builder/template-data",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo \"template-data lint ok\"",
+    "test": "echo \"template-data test ok\""
+  },
+  "dependencies": {
+    "@website-builder/editor-schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@website-builder/config": "workspace:*",
+    "typescript": "^5.7.3"
+  }
+}

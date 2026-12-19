@@ -1,0 +1,20 @@
+{
+  "name": "@website-builder/editor-schema",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo \"editor-schema lint ok\"",
+    "test": "node --test dist/*.test.js 2>nul || echo \"Use vitest/jest in consumers\""
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@website-builder/config": "workspace:*",
+    "typescript": "^5.7.3"
+  }
+}

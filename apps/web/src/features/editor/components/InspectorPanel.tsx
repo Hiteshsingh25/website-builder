@@ -1,0 +1,794 @@
+'use client';
+
+import { useState } from 'react';
+import {
+  AlertTriangle,
+  Copy,
+  Image as ImageIcon,
+  RotateCcw,
+  Trash2,
+} from 'lucide-react';
+import {
+  findNodeWithPath,
+  getComponentDefinition,
+  resolveNodeStyles,
+  type EditorNode,
+  type InspectorFieldDef,
+  type LayoutMode,
+  type ResponsiveBreakpoint,
+} from '@website-builder/editor-schema';
+import { AssetPickerModal } from '@/features/assets/AssetPickerModal';
+import { useEditorStore, type InspectorTab } from '../store/editor-store';
+
+interface InspectorPanelProps {
+  websiteId: string;
+}
+
+export function InspectorPanel({ websiteId }: InspectorPanelProps) {
+  const {
+    document,
+    selectedNodeId,
+    inspectorTab,
+    viewport,
+    setInspectorTab,
+    updateNodeProps,
+    updateNodeStyle,
+    resetNodeStyleKey,
+    updateNodeLayout,
+    toggleNodeVisibility,
+    updatePageSettings,
+    duplicateNode,
+    deleteNode,
+  } = useEditorStore();
+
+  const [mediaFieldTarget, setMediaFieldTarget] = useState<{
+    nodeId: string;
+    fieldKey: string;
+    mediaKind?: 'image' | 'video' | 'any';
+    currentUrl?: string;
+  } | null>(null);
+
+  if (!document) return null;
+
+  const isRootSelected = !selectedNodeId || selectedNodeId === document.root.id;
+  const found = selectedNodeId
+    ? findNodeWithPath(document, selectedNodeId)
+    : { node: null, path: [] };
+  const node: EditorNode | null = found.node;
+
+  if (isRootSelected || !node) {
+    return (
+      <aside className="flex w-80 shrink-0 flex-col border-l border-zinc-200 bg-white">
+        <div className="border-b border-zinc-200 px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            Page Settings
+          </p>
+          <p className="mt-0.5 text-sm font-semibold text-zinc-950">
+            Page Root
+          </p>
+        </div>
+
+        <div className="space-y-4 p-4">
+          <div>
+            <label className="block text-xs font-medium text-zinc-700">
+              Page Background Color
+            </label>
+            <div className="mt-1.5 flex items-center gap-2">
+              <input
+                type="color"
+                value={document.pageSettings.backgroundColor ?? '#ffffff'}
+                onChange={(e) =>
+                  updatePageSettings({ backgroundColor: e.target.value })
+                }
+                className="h-8 w-10 cursor-pointer rounded border border-zinc-200"
+              />
+              <input
+                type="text"
+                value={document.pageSettings.backgroundColor ?? '#ffffff'}
+                onChange={(e) =>
+                  updatePageSettings({ backgroundColor: e.target.value })
+                }
+                className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 font-mono text-xs"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-zinc-700">
+              Max Content Width (px)
+            </label>
+            <input
+              type="number"
+              min={640}
+              max={1600}
+              step={20}
+              value={document.pageSettings.contentWidth ?? 1200}
+              onChange={(e) =>
+                updatePageSettings({
+                  contentWidth: Number(e.target.value) || 1200,
+                })
+              }
+              className="mt-1.5 w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+            />
+          </div>
+
+          <p className="rounded-lg bg-zinc-50 p-3 text-xs leading-relaxed text-zinc-500">
+            Click any section, heading, image, or button on the canvas to edit
+            its content, typography, colors, and responsive layout.
+          </p>
+        </div>
+      </aside>
+    );
+  }
+
+  const def = getComponentDefinition(node.type);
+  const resolvedStyles = resolveNodeStyles(node, viewport);
+  const bucketKey = viewport === 'desktop' ? 'base' : viewport;
+  const currentBucket = node.styles?.[bucketKey] ?? {};
+
+  const isOverridden = (styleKey: string): boolean => {
+    if (viewport === 'desktop') return false;
+    return currentBucket[styleKey] !== undefined;
+  };
+
+  const renderStyleInput = (
+    label: string,
+    styleKey: string,
+    inputType: 'color' | 'number' | 'text' | 'select',
+    options?: Array<{ label: string; value: string }>,
+    placeholder?: string,
+  ) => {
+    const val = resolvedStyles[styleKey];
+    const overridden = isOverridden(styleKey);
+
+    return (
+      <div key={styleKey} className="space-y-1">
+        <div className="flex items-center justify-between">
+          <label className="text-[11px] font-medium text-zinc-700">
+            {label}
+          </label>
+          <div className="flex items-center gap-1">
+            {viewport !== 'desktop' ? (
+              <span
+                className={`rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase ${
+                  overridden
+                    ? 'bg-blue-100 text-blue-700'
+                    : 'bg-zinc-100 text-zinc-500'
+                }`}
+              >
+                {overridden ? 'Overridden' : 'Inherited'}
+              </span>
+            ) : null}
+            {overridden ? (
+              <button
+                type="button"
+                title="Reset to inherited value"
+                onClick={() => resetNodeStyleKey(node.id, viewport, styleKey)}
+                className="rounded p-0.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-800"
+              >
+                <RotateCcw className="h-3 w-3" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {inputType === 'color' ? (
+          <div className="flex items-center gap-2">
+            <input
+              type="color"
+              value={typeof val === 'string' && val.startsWith('#') ? val : '#18181b'}
+              onChange={(e) =>
+                updateNodeStyle(node.id, viewport, { [styleKey]: e.target.value })
+              }
+              className="h-7 w-9 cursor-pointer rounded border border-zinc-200"
+            />
+            <input
+              type="text"
+              value={val !== undefined ? String(val) : ''}
+              placeholder={placeholder ?? '#18181b'}
+              onChange={(e) =>
+                updateNodeStyle(node.id, viewport, { [styleKey]: e.target.value })
+              }
+              className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1 font-mono text-xs outline-none focus:border-zinc-900"
+            />
+          </div>
+        ) : inputType === 'select' && options ? (
+          <select
+            value={val !== undefined ? String(val) : ''}
+            onChange={(e) =>
+              updateNodeStyle(node.id, viewport, { [styleKey]: e.target.value })
+            }
+            className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+          >
+            <option value="">Default</option>
+            {options.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        ) : inputType === 'number' ? (
+          <input
+            type="number"
+            value={val !== undefined ? Number(val) : ''}
+            placeholder={placeholder}
+            onChange={(e) => {
+              const raw = e.target.value;
+              updateNodeStyle(node.id, viewport, {
+                [styleKey]: raw === '' ? '' : Number(raw),
+              });
+            }}
+            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+          />
+        ) : (
+          <input
+            type="text"
+            value={val !== undefined ? String(val) : ''}
+            placeholder={placeholder}
+            onChange={(e) =>
+              updateNodeStyle(node.id, viewport, { [styleKey]: e.target.value })
+            }
+            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+          />
+        )}
+      </div>
+    );
+  };
+
+  const renderContentField = (field: InspectorFieldDef) => {
+    if (field.showWhen) {
+      const depVal = node.props[field.showWhen.field];
+      if (depVal !== field.showWhen.equals) {
+        return null;
+      }
+    }
+
+    const currentVal = node.props[field.key];
+
+    if (field.type === 'textarea') {
+      return (
+        <div key={field.key} className="space-y-1">
+          <label className="block text-xs font-medium text-zinc-700">
+            {field.label}
+          </label>
+          <textarea
+            rows={3}
+            value={typeof currentVal === 'string' ? currentVal : ''}
+            onChange={(e) =>
+              updateNodeProps(node.id, { [field.key]: e.target.value })
+            }
+            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+          />
+        </div>
+      );
+    }
+
+    if (field.type === 'select' && field.options) {
+      return (
+        <div key={field.key} className="space-y-1">
+          <label className="block text-xs font-medium text-zinc-700">
+            {field.label}
+          </label>
+          <select
+            value={currentVal !== undefined ? String(currentVal) : ''}
+            onChange={(e) =>
+              updateNodeProps(node.id, { [field.key]: e.target.value })
+            }
+            className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+          >
+            {field.options.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      );
+    }
+
+    if (field.type === 'boolean') {
+      return (
+        <label
+          key={field.key}
+          className="flex items-center justify-between rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-700"
+        >
+          <span>{field.label}</span>
+          <input
+            type="checkbox"
+            checked={Boolean(currentVal)}
+            onChange={(e) =>
+              updateNodeProps(node.id, { [field.key]: e.target.checked })
+            }
+            className="h-4 w-4 accent-zinc-900"
+          />
+        </label>
+      );
+    }
+
+    if (field.type === 'color') {
+      return (
+        <div key={field.key} className="space-y-1">
+          <label className="block text-xs font-medium text-zinc-700">
+            {field.label}
+          </label>
+          <div className="flex items-center gap-2">
+            <input
+              type="color"
+              value={typeof currentVal === 'string' ? currentVal : '#09090b'}
+              onChange={(e) =>
+                updateNodeProps(node.id, { [field.key]: e.target.value })
+              }
+              className="h-7 w-9 cursor-pointer rounded border border-zinc-200"
+            />
+            <input
+              type="text"
+              value={typeof currentVal === 'string' ? currentVal : ''}
+              onChange={(e) =>
+                updateNodeProps(node.id, { [field.key]: e.target.value })
+              }
+              className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1 font-mono text-xs"
+            />
+          </div>
+        </div>
+      );
+    }
+
+    if (field.type === 'number') {
+      return (
+        <div key={field.key} className="space-y-1">
+          <label className="block text-xs font-medium text-zinc-700">
+            {field.label}
+          </label>
+          <input
+            type="number"
+            step={field.key === 'overlayOpacity' ? '0.05' : '1'}
+            min={field.key === 'overlayOpacity' ? 0 : undefined}
+            max={field.key === 'overlayOpacity' ? 1 : undefined}
+            value={currentVal !== undefined ? Number(currentVal) : ''}
+            onChange={(e) =>
+              updateNodeProps(node.id, { [field.key]: Number(e.target.value) })
+            }
+            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+          />
+        </div>
+      );
+    }
+
+    if (field.type === 'media') {
+      const urlValue = typeof currentVal === 'string' ? currentVal : '';
+      return (
+        <div key={field.key} className="space-y-1.5">
+          <label className="block text-xs font-medium text-zinc-700">
+            {field.label}
+          </label>
+          <input
+            type="url"
+            value={urlValue}
+            placeholder="https://... or choose uploaded asset"
+            onChange={(e) =>
+              updateNodeProps(node.id, { [field.key]: e.target.value })
+            }
+            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+          />
+          <button
+            type="button"
+            onClick={() =>
+              setMediaFieldTarget({
+                nodeId: node.id,
+                fieldKey: field.key,
+                mediaKind: field.mediaKind,
+                currentUrl: urlValue,
+              })
+            }
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-100"
+          >
+            <ImageIcon className="h-3.5 w-3.5" />
+            Choose or Upload {field.mediaKind === 'video' ? 'Video' : 'Image'}
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div key={field.key} className="space-y-1">
+        <label className="block text-xs font-medium text-zinc-700">
+          {field.label}
+        </label>
+        <input
+          type="text"
+          value={typeof currentVal === 'string' ? currentVal : ''}
+          onChange={(e) =>
+            updateNodeProps(node.id, { [field.key]: e.target.value })
+          }
+          className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+        />
+      </div>
+    );
+  };
+
+  const tabs: Array<{ id: InspectorTab; label: string }> = [
+    { id: 'content', label: 'Content' },
+    { id: 'style', label: 'Style' },
+    { id: 'layout', label: 'Layout' },
+    { id: 'advanced', label: 'Advanced' },
+  ];
+
+  const layoutMode: LayoutMode = node.layout?.mode ?? 'flow';
+
+  return (
+    <>
+      <aside className="flex w-80 shrink-0 flex-col border-l border-zinc-200 bg-white">
+        <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+              Selected Component
+            </p>
+            <p className="text-sm font-semibold text-zinc-950">
+              {def?.displayName ?? node.type}
+            </p>
+          </div>
+          <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-medium capitalize text-zinc-600">
+            {viewport}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-4 border-b border-zinc-200 bg-zinc-50/70 p-1">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setInspectorTab(tab.id)}
+              className={`rounded-lg py-1.5 text-xs font-medium transition ${
+                inspectorTab === tab.id
+                  ? 'bg-white text-zinc-950 shadow-sm'
+                  : 'text-zinc-500 hover:text-zinc-900'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex-1 space-y-5 overflow-y-auto p-4">
+          {inspectorTab === 'content' ? (
+            <div className="space-y-4">
+              {(def?.fields ?? []).length === 0 ? (
+                <p className="text-xs text-zinc-500">
+                  This container groups child elements. Use Style or Layout tabs
+                  to customize its appearance.
+                </p>
+              ) : (
+                (def?.fields ?? []).map(renderContentField)
+              )}
+            </div>
+          ) : null}
+
+          {inspectorTab === 'style' ? (
+            <div className="space-y-5">
+              <div className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-[11px] text-zinc-600">
+                Editing{' '}
+                <strong className="text-zinc-900 capitalize">
+                  {viewport === 'desktop'
+                    ? 'Desktop (Base)'
+                    : `${viewport} override`}
+                </strong>
+                {viewport !== 'desktop'
+                  ? ' — changes here will not overwrite Desktop.'
+                  : ''}
+              </div>
+
+              <div className="space-y-3">
+                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Colors
+                </h4>
+                {renderStyleInput('Text Color', 'color', 'color', undefined, '#09090b')}
+                {renderStyleInput(
+                  'Background Color',
+                  'backgroundColor',
+                  'color',
+                  undefined,
+                  '#ffffff',
+                )}
+              </div>
+
+              {def?.supportsTypography ? (
+                <div className="space-y-3 border-t border-zinc-100 pt-4">
+                  <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                    Typography
+                  </h4>
+                  {renderStyleInput('Font Family', 'fontFamily', 'select', [
+                    { label: 'Inter', value: 'Inter, sans-serif' },
+                    { label: 'Georgia (Serif)', value: 'Georgia, serif' },
+                    { label: 'System UI', value: 'system-ui, sans-serif' },
+                    { label: 'Monospace', value: 'monospace' },
+                  ])}
+                  <div className="grid grid-cols-2 gap-2">
+                    {renderStyleInput('Font Size (px)', 'fontSize', 'number', undefined, '16')}
+                    {renderStyleInput('Font Weight', 'fontWeight', 'select', [
+                      { label: 'Regular (400)', value: '400' },
+                      { label: 'Medium (500)', value: '500' },
+                      { label: 'Semibold (600)', value: '600' },
+                      { label: 'Bold (700)', value: '700' },
+                    ])}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {renderStyleInput('Line Height', 'lineHeight', 'text', undefined, '1.5')}
+                    {renderStyleInput('Text Align', 'textAlign', 'select', [
+                      { label: 'Left', value: 'left' },
+                      { label: 'Center', value: 'center' },
+                      { label: 'Right', value: 'right' },
+                    ])}
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="space-y-3 border-t border-zinc-100 pt-4">
+                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Spacing (px)
+                </h4>
+                <div className="grid grid-cols-2 gap-2">
+                  {renderStyleInput('Padding Top', 'paddingTop', 'number', undefined, '24')}
+                  {renderStyleInput('Padding Bottom', 'paddingBottom', 'number', undefined, '24')}
+                  {renderStyleInput('Padding Left', 'paddingLeft', 'number', undefined, '24')}
+                  {renderStyleInput('Padding Right', 'paddingRight', 'number', undefined, '24')}
+                  {renderStyleInput('Margin Top', 'marginTop', 'number', undefined, '0')}
+                  {renderStyleInput('Margin Bottom', 'marginBottom', 'number', undefined, '0')}
+                </div>
+              </div>
+
+              <div className="space-y-3 border-t border-zinc-100 pt-4">
+                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Border &amp; Effects
+                </h4>
+                <div className="grid grid-cols-2 gap-2">
+                  {renderStyleInput('Radius (px)', 'borderRadius', 'number', undefined, '8')}
+                  {renderStyleInput('Border Width', 'borderWidth', 'number', undefined, '0')}
+                </div>
+                {renderStyleInput('Border Color', 'borderColor', 'color', undefined, '#e4e4e7')}
+                {renderStyleInput('Opacity (0-1)', 'opacity', 'text', undefined, '1')}
+                {renderStyleInput('Shadow', 'boxShadow', 'select', [
+                  { label: 'None', value: 'none' },
+                  { label: 'Subtle', value: '0 1px 3px rgba(0,0,0,0.08)' },
+                  { label: 'Elevated', value: '0 10px 25px rgba(0,0,0,0.12)' },
+                ])}
+              </div>
+            </div>
+          ) : null}
+
+          {inspectorTab === 'layout' ? (
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-zinc-700">
+                  Layout Mode
+                </label>
+                <select
+                  value={layoutMode}
+                  onChange={(e) =>
+                    updateNodeLayout(node.id, {
+                      mode: e.target.value as LayoutMode,
+                    })
+                  }
+                  className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                >
+                  <option value="flow">Normal Flow</option>
+                  <option value="flex">Flexbox</option>
+                  <option value="grid">CSS Grid</option>
+                  <option value="absolute">Absolute (Overlay)</option>
+                </select>
+              </div>
+
+              {layoutMode === 'absolute' ? (
+                <div className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
+                  <div className="flex items-start gap-2 text-xs text-amber-900">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <p>
+                      Absolute positioning can overflow on smaller screens. Verify
+                      Tablet &amp; Mobile viewports.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-[11px] text-amber-900">
+                        X Offset (px)
+                      </label>
+                      <input
+                        type="number"
+                        value={node.layout?.x ?? 0}
+                        onChange={(e) =>
+                          updateNodeLayout(node.id, {
+                            x: Number(e.target.value),
+                          })
+                        }
+                        className="mt-1 w-full rounded border border-amber-300 bg-white px-2 py-1 text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] text-amber-900">
+                        Y Offset (px)
+                      </label>
+                      <input
+                        type="number"
+                        value={node.layout?.y ?? 0}
+                        onChange={(e) =>
+                          updateNodeLayout(node.id, {
+                            y: Number(e.target.value),
+                          })
+                        }
+                        className="mt-1 w-full rounded border border-amber-300 bg-white px-2 py-1 text-xs"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="space-y-1">
+                <label className="block text-xs font-medium text-zinc-700">
+                  Container Width
+                </label>
+                <select
+                  value={node.layout?.containerWidth ?? 'contained'}
+                  onChange={(e) =>
+                    updateNodeLayout(node.id, {
+                      containerWidth: e.target.value as 'contained' | 'full',
+                    })
+                  }
+                  className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                >
+                  <option value="contained">Contained (Max Width)</option>
+                  <option value="full">Full Width</option>
+                </select>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-zinc-700">
+                    Direction
+                  </label>
+                  <select
+                    value={node.layout?.flexDirection ?? 'column'}
+                    onChange={(e) =>
+                      updateNodeLayout(node.id, {
+                        flexDirection: e.target.value as 'row' | 'column',
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                  >
+                    <option value="column">Stack (Column)</option>
+                    <option value="row">Row</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-zinc-700">
+                    Gap (px)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={120}
+                    value={node.layout?.gap ?? 16}
+                    onChange={(e) =>
+                      updateNodeLayout(node.id, { gap: Number(e.target.value) })
+                    }
+                    className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-zinc-700">
+                    Justify Content
+                  </label>
+                  <select
+                    value={node.layout?.justifyContent ?? 'flex-start'}
+                    onChange={(e) =>
+                      updateNodeLayout(node.id, {
+                        justifyContent: e.target.value,
+                      })
+                    }
+                    className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                  >
+                    <option value="flex-start">Start</option>
+                    <option value="center">Center</option>
+                    <option value="flex-end">End</option>
+                    <option value="space-between">Space Between</option>
+                  </select>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="block text-xs font-medium text-zinc-700">
+                    Align Items
+                  </label>
+                  <select
+                    value={node.layout?.alignItems ?? 'stretch'}
+                    onChange={(e) =>
+                      updateNodeLayout(node.id, { alignItems: e.target.value })
+                    }
+                    className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                  >
+                    <option value="stretch">Stretch</option>
+                    <option value="flex-start">Top / Start</option>
+                    <option value="center">Middle / Center</option>
+                    <option value="flex-end">Bottom / End</option>
+                  </select>
+                </div>
+              </div>
+
+              {renderStyleInput('Min Height (px)', 'minHeight', 'number', undefined, '0')}
+            </div>
+          ) : null}
+
+          {inspectorTab === 'advanced' ? (
+            <div className="space-y-5">
+              <div>
+                <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Responsive Visibility
+                </h4>
+                <div className="space-y-2">
+                  {(['desktop', 'tablet', 'mobile'] as ResponsiveBreakpoint[]).map(
+                    (bp) => {
+                      const isHidden = Boolean(node.hidden?.[bp]);
+                      return (
+                        <label
+                          key={bp}
+                          className="flex items-center justify-between rounded-lg border border-zinc-200 px-3 py-2 text-xs"
+                        >
+                          <span className="capitalize text-zinc-700">
+                            Visible on {bp}
+                          </span>
+                          <input
+                            type="checkbox"
+                            checked={!isHidden}
+                            onChange={() => toggleNodeVisibility(node.id, bp)}
+                            className="h-4 w-4 accent-zinc-900"
+                          />
+                        </label>
+                      );
+                    },
+                  )}
+                </div>
+              </div>
+
+              <div className="space-y-2 border-t border-zinc-100 pt-4">
+                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Element Actions
+                </h4>
+                <button
+                  type="button"
+                  onClick={() => duplicateNode(node.id)}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-50"
+                >
+                  <Copy className="h-3.5 w-3.5" />
+                  Duplicate Component
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteNode(node.id)}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-100"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Delete Component
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </aside>
+
+      {mediaFieldTarget ? (
+        <AssetPickerModal
+          websiteId={websiteId}
+          mediaKind={mediaFieldTarget.mediaKind}
+          currentUrl={mediaFieldTarget.currentUrl}
+          onSelect={(asset) => {
+            updateNodeProps(mediaFieldTarget.nodeId, {
+              [mediaFieldTarget.fieldKey]: asset.publicUrl,
+            });
+          }}
+          onClose={() => setMediaFieldTarget(null)}
+        />
+      ) : null}
+    </>
+  );
+}

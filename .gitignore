@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Local media storage
+/storage/
+
+# Vercel
+.vercel/
+
+# Coverage
+coverage/
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db

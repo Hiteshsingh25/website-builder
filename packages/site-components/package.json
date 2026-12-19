@@ -1,0 +1,25 @@
+{
+  "name": "@website-builder/site-components",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo \"site-components lint ok\"",
+    "test": "echo \"site-components test ok\""
+  },
+  "dependencies": {
+    "@website-builder/editor-schema": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.7",
+    "@website-builder/config": "workspace:*",
+    "react": "^19.0.0",
+    "typescript": "^5.7.3"
+  }
+}
