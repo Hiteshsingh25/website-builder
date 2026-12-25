@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: 'AtelierBuilder',
     images: [
       {
-        url: '/images/editor-hero.png',
+        url: '/images/editor-hero.webp',
         width: 1440,
         height: 860,
         alt: 'AtelierBuilder visual website editor workspace',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: 'AtelierBuilder — Visual Website Builder for Small Businesses',
     description:
       'Start from a template, click anything to restyle it, check it on every screen, then publish.',
-    images: ['/images/editor-hero.png'],
+    images: ['/images/editor-hero.webp'],
   },
 };
 

@@ -61,7 +61,7 @@ const TEMPLATE_PREVIEWS: TemplatePreviewItem[] = SEED_TEMPLATES.map(
     slug: template.slug,
     category: template.category,
     description: template.description,
-    imageSrc: `/images/templates/${template.slug}.png`,
+    imageSrc: `/images/templates/${template.slug}.webp`,
   }),
 );
 

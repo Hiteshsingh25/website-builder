@@ -24,7 +24,7 @@ const FEATURE_ROWS = [
     title: 'Direct element selection on canvas or layer tree',
     description:
       'Click any section, heading, button, or column directly on the canvas—or step through nested blocks in the left layer tree—to edit text, spacing, fonts, and alignment without hunting through raw markup.',
-    image: '/images/feature-selection.png',
+    image: '/images/feature-selection.webp',
     alt: 'AtelierBuilder left page layer tree paired with a selected hero section and parent breadcrumb path',
     mediaPosition: 'right' as const,
   },
@@ -33,7 +33,7 @@ const FEATURE_ROWS = [
     title: 'Image-to-video hero backgrounds with poster fallback',
     description:
       'Swap a static hero photograph for an uploaded ambient video loop in seconds. Configure overlay contrast, object fit, and a dedicated poster image so first paint stays crisp on slower connections.',
-    image: '/images/feature-video-hero.png',
+    image: '/images/feature-video-hero.webp',
     alt: 'Hero section inspector showing image-to-video media selector and poster image URL fields',
     mediaPosition: 'left' as const,
     useVideoComponent: true,
@@ -43,7 +43,7 @@ const FEATURE_ROWS = [
     title: 'Tablet and mobile overrides that never break desktop',
     description:
       'Switch to tablet or mobile viewports to adjust type scale, padding, and visibility explicitly. Inherited desktop rules stay intact, and any breakpoint override can be reset with one click.',
-    image: '/images/feature-responsive.png',
+    image: '/images/feature-responsive.webp',
     alt: 'AtelierBuilder switched to mobile viewport width with inherited and override badges visible in the style panel',
     mediaPosition: 'right' as const,
   },
@@ -52,7 +52,7 @@ const FEATURE_ROWS = [
     title: 'Undo history, autosave, and publish snapshots with rollback',
     description:
       'Every edit records full undo/redo steps alongside debounced draft autosave. Publishing creates an immutable snapshot so visitors always see a verified release—and you can roll back to any prior version immediately.',
-    image: '/images/feature-snapshots.png',
+    image: '/images/feature-snapshots.webp',
     alt: 'AtelierBuilder publishing modal displaying active version 3 and immutable rollback buttons for versions 1 and 2',
     mediaPosition: 'left' as const,
   },

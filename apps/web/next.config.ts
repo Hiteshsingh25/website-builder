@@ -3,6 +3,9 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  images: {
+    unoptimized: true,
+  },
   outputFileTracingRoot: path.join(__dirname, '../../'),
   transpilePackages: [
     '@website-builder/editor-schema',

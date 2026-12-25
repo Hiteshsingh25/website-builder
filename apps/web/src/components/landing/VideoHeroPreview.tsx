@@ -30,7 +30,7 @@ export function VideoHeroPreview() {
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden">
         <Image
-          src="/images/feature-video-hero.png"
+          src="/images/feature-video-hero.webp"
           width={1040}
           height={650}
           sizes="(max-width: 1024px) 100vw, 680px"

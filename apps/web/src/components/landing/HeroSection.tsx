@@ -48,7 +48,7 @@ export function HeroSection() {
           }}
         >
           <Image
-            src="/images/editor-hero.png"
+            src="/images/editor-hero.webp"
             width={1440}
             height={860}
             priority

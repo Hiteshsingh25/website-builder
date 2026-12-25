@@ -84,7 +84,7 @@ export function BeforeAfterSlider() {
         >
           {/* After layer (Harbor Bistro) */}
           <Image
-            src="/images/after-harbor-bistro.png"
+            src="/images/after-harbor-bistro.webp"
             width={1280}
             height={760}
             sizes="(max-width: 768px) 100vw, 1240px"
@@ -98,7 +98,7 @@ export function BeforeAfterSlider() {
             style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
           >
             <Image
-              src="/images/before-starter.png"
+              src="/images/before-starter.webp"
               width={1280}
               height={760}
               sizes="(max-width: 768px) 100vw, 1240px"
