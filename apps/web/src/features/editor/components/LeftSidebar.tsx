@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -186,10 +187,10 @@ export function LeftSidebar({
               }
             }}
             style={{ paddingLeft: 8 + depth * 14 }}
-            className={`group flex items-center justify-between rounded-lg py-1.5 pr-1.5 text-xs transition ${
+            className={`focus-light group flex items-center justify-between rounded-[4px] py-1.5 pr-1.5 text-xs transition-colors ${
               isSelected
-                ? 'bg-blue-50 font-semibold text-blue-700'
-                : 'text-zinc-700 hover:bg-zinc-100'
+                ? 'bg-[var(--forest)] font-semibold text-[var(--lime)]'
+                : 'text-[var(--ink)] hover:bg-[var(--paper)]'
             }`}
           >
             <span className="truncate">
@@ -201,7 +202,7 @@ export function LeftSidebar({
                   : ''}
             </span>
 
-            <div className="flex items-center gap-0.5 opacity-0 transition group-hover:opacity-100">
+            <div className="flex items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
               <button
                 type="button"
                 title="Move up"
@@ -210,7 +211,7 @@ export function LeftSidebar({
                   reorderNode(node.id, 'up');
                 }}
                 disabled={index === 0}
-                className="rounded p-0.5 hover:bg-zinc-200 disabled:opacity-30"
+                className="rounded-[4px] p-0.5 hover:bg-white/20 disabled:opacity-30"
               >
                 <ArrowUp className="h-3 w-3" />
               </button>
@@ -222,7 +223,7 @@ export function LeftSidebar({
                   reorderNode(node.id, 'down');
                 }}
                 disabled={index === nodes.length - 1}
-                className="rounded p-0.5 hover:bg-zinc-200 disabled:opacity-30"
+                className="rounded-[4px] p-0.5 hover:bg-white/20 disabled:opacity-30"
               >
                 <ArrowDown className="h-3 w-3" />
               </button>
@@ -233,10 +234,10 @@ export function LeftSidebar({
                   e.stopPropagation();
                   toggleNodeVisibility(node.id, viewport);
                 }}
-                className="rounded p-0.5 hover:bg-zinc-200"
+                className="rounded-[4px] p-0.5 hover:bg-white/20"
               >
                 {isHidden ? (
-                  <EyeOff className="h-3 w-3 text-amber-600" />
+                  <EyeOff className="h-3 w-3 text-[#B45309]" />
                 ) : (
                   <Eye className="h-3 w-3" />
                 )}
@@ -248,7 +249,7 @@ export function LeftSidebar({
                   e.stopPropagation();
                   duplicateNode(node.id);
                 }}
-                className="rounded p-0.5 hover:bg-zinc-200"
+                className="rounded-[4px] p-0.5 hover:bg-white/20"
               >
                 <Copy className="h-3 w-3" />
               </button>
@@ -259,7 +260,7 @@ export function LeftSidebar({
                   e.stopPropagation();
                   deleteNode(node.id);
                 }}
-                className="rounded p-0.5 hover:bg-red-100 hover:text-red-600"
+                className="rounded-[4px] p-0.5 hover:bg-[#FDF2F2] hover:text-[#8B1E20]"
               >
                 <Trash2 className="h-3 w-3" />
               </button>
@@ -272,17 +273,26 @@ export function LeftSidebar({
     });
 
   return (
-    <aside className="flex w-72 shrink-0 flex-col border-r border-zinc-200 bg-white">
-      <div className="grid grid-cols-5 border-b border-zinc-200 bg-zinc-50/70 p-1">
+    <aside
+      className="flex w-72 shrink-0 flex-col border-r bg-white"
+      style={{ borderColor: 'var(--line-light)', color: 'var(--ink)' }}
+    >
+      <div
+        className="grid grid-cols-5 border-b p-1"
+        style={{
+          borderColor: 'var(--line-light)',
+          backgroundColor: 'var(--paper)',
+        }}
+      >
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setLeftTab(tab.id)}
-            className={`flex flex-col items-center gap-1 rounded-lg py-1.5 text-[10px] font-medium transition ${
+            className={`focus-light flex flex-col items-center gap-1 rounded-[4px] py-1.5 text-[10px] font-semibold transition-colors ${
               leftTab === tab.id
-                ? 'bg-white text-zinc-950 shadow-sm'
-                : 'text-zinc-500 hover:text-zinc-900'
+                ? 'bg-[var(--forest)] text-[var(--lime)]'
+                : 'text-[var(--muted-light)] hover:text-[var(--ink)]'
             }`}
           >
             {tab.icon}
@@ -299,7 +309,10 @@ export function LeftSidebar({
               if (items.length === 0) return null;
               return (
                 <div key={group.key}>
-                  <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                  <h3
+                    className="mb-2 text-[11px] font-semibold uppercase tracking-[0.06em]"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
                     {group.label}
                   </h3>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -308,11 +321,10 @@ export function LeftSidebar({
                         key={comp.type}
                         type="button"
                         onClick={() => insertComponent(comp.type)}
-                        className="rounded-lg border border-zinc-200 bg-white p-2.5 text-left transition hover:border-zinc-400 hover:bg-zinc-50"
+                        className="focus-light rounded-[4px] border bg-white p-2.5 text-left transition-colors hover:border-[var(--forest)] hover:bg-[var(--paper)]"
+                        style={{ borderColor: 'var(--line-light)' }}
                       >
-                        <p className="text-xs font-medium text-zinc-900">
-                          {comp.displayName}
-                        </p>
+                        <p className="text-xs font-semibold">{comp.displayName}</p>
                       </button>
                     ))}
                   </div>
@@ -325,10 +337,16 @@ export function LeftSidebar({
         {leftTab === 'layers' && document ? (
           <div className="space-y-1">
             <div className="mb-2 flex items-center justify-between px-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              <span
+                className="text-[11px] font-semibold uppercase tracking-[0.06em]"
+                style={{ color: 'var(--muted-light)' }}
+              >
                 Page Tree
               </span>
-              <span className="text-[10px] text-zinc-400 capitalize">
+              <span
+                className="text-[10px] font-semibold capitalize"
+                style={{ color: 'var(--muted-light)' }}
+              >
                 {viewport}
               </span>
             </div>
@@ -344,12 +362,13 @@ export function LeftSidebar({
                 value={newPageName}
                 onChange={(e) => setNewPageName(e.target.value)}
                 placeholder="New page name..."
-                className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+                className="focus-light flex-1 rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                style={{ borderColor: 'var(--line-light)' }}
               />
               <button
                 type="submit"
                 disabled={createPageMutation.isPending}
-                className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-white"
+                className="focus-light inline-flex items-center gap-1 rounded-[4px] bg-[var(--lime)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--lime-hover)]"
               >
                 <FolderPlus className="h-3.5 w-3.5" />
                 Add
@@ -362,20 +381,25 @@ export function LeftSidebar({
                 return (
                   <div
                     key={p.id}
-                    className={`flex items-center justify-between rounded-lg border px-2.5 py-2 text-xs ${
+                    className={`flex items-center justify-between rounded-[4px] border px-2.5 py-2 text-xs ${
                       isActive
-                        ? 'border-zinc-900 bg-zinc-900 text-white'
-                        : 'border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50'
+                        ? 'border-[var(--forest)] bg-[var(--forest)] text-[var(--paper)]'
+                        : 'border-[var(--line-light)] bg-white text-[var(--ink)] hover:bg-[var(--paper)]'
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => onSelectPage(p.id)}
-                      className="flex-1 text-left font-medium"
+                      className="flex-1 text-left font-semibold"
                     >
                       {p.name}
                       {p.isHomePage ? (
-                        <span className="ml-1.5 text-[10px] opacity-70">
+                        <span
+                          className="ml-1.5 text-[10px]"
+                          style={{
+                            color: isActive ? 'var(--lime)' : 'var(--muted-light)',
+                          }}
+                        >
                           (Home)
                         </span>
                       ) : null}
@@ -386,7 +410,7 @@ export function LeftSidebar({
                         type="button"
                         onClick={() => movePage(idx, -1)}
                         disabled={idx === 0}
-                        className="rounded p-0.5 opacity-70 hover:opacity-100 disabled:opacity-25"
+                        className="rounded-[4px] p-0.5 opacity-75 hover:opacity-100 disabled:opacity-25"
                       >
                         <ArrowUp className="h-3 w-3" />
                       </button>
@@ -394,7 +418,7 @@ export function LeftSidebar({
                         type="button"
                         onClick={() => movePage(idx, 1)}
                         disabled={idx === pages.length - 1}
-                        className="rounded p-0.5 opacity-70 hover:opacity-100 disabled:opacity-25"
+                        className="rounded-[4px] p-0.5 opacity-75 hover:opacity-100 disabled:opacity-25"
                       >
                         <ArrowDown className="h-3 w-3" />
                       </button>
@@ -402,7 +426,7 @@ export function LeftSidebar({
                         <button
                           type="button"
                           onClick={() => deletePageMutation.mutate(p.id)}
-                          className="rounded p-0.5 opacity-70 hover:text-red-400 hover:opacity-100"
+                          className="rounded-[4px] p-0.5 opacity-75 hover:text-[#FCA5A5] hover:opacity-100"
                         >
                           <Trash2 className="h-3 w-3" />
                         </button>
@@ -417,7 +441,14 @@ export function LeftSidebar({
 
         {leftTab === 'assets' ? (
           <div className="space-y-3">
-            <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-zinc-300 bg-zinc-50 px-3 py-3 text-xs font-medium text-zinc-700 hover:bg-zinc-100">
+            <label
+              className="focus-light flex cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-dashed px-3 py-3 text-xs font-semibold transition-colors hover:border-[var(--forest)]"
+              style={{
+                borderColor: 'var(--line-light)',
+                backgroundColor: 'var(--paper)',
+                color: 'var(--ink)',
+              }}
+            >
               {uploadMutation.isPending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
@@ -433,7 +464,7 @@ export function LeftSidebar({
             </label>
 
             {uploadErr ? (
-              <p className="rounded bg-red-50 px-2.5 py-1.5 text-[11px] text-red-700">
+              <p className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-2.5 py-1.5 text-[11px] text-[#8B1E20]">
                 {uploadErr}
               </p>
             ) : null}
@@ -442,9 +473,13 @@ export function LeftSidebar({
               {(assetsData?.items ?? []).map((asset) => (
                 <div
                   key={asset.id}
-                  className="overflow-hidden rounded-lg border border-zinc-200 bg-white"
+                  className="overflow-hidden rounded-[6px] border bg-white"
+                  style={{ borderColor: 'var(--line-light)' }}
                 >
-                  <div className="h-20 bg-zinc-100">
+                  <div
+                    className="relative h-20"
+                    style={{ backgroundColor: 'var(--paper)' }}
+                  >
                     {asset.mediaType === 'video' ? (
                       <video
                         src={asset.publicUrl}
@@ -452,14 +487,16 @@ export function LeftSidebar({
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <img
+                      <Image
                         src={asset.publicUrl}
                         alt={asset.originalName}
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="140px"
+                        className="object-cover"
                       />
                     )}
                   </div>
-                  <p className="truncate px-2 py-1 text-[10px] font-medium text-zinc-700">
+                  <p className="truncate px-2 py-1 text-[10px] font-semibold">
                     {asset.originalName}
                   </p>
                 </div>
@@ -471,42 +508,53 @@ export function LeftSidebar({
         {leftTab === 'site' ? (
           <div className="space-y-5">
             <div>
-              <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              <h3
+                className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.06em]"
+                style={{ color: 'var(--muted-light)' }}
+              >
                 Theme Colors
               </h3>
               <div className="space-y-2.5">
-                {(['primary', 'secondary', 'accent', 'background', 'text'] as const).map(
-                  (colorKey) => (
-                    <label
-                      key={colorKey}
-                      className="flex items-center justify-between text-xs"
-                    >
-                      <span className="capitalize text-zinc-700">{colorKey}</span>
-                      <input
-                        type="color"
-                        value={website.theme?.colors?.[colorKey] ?? '#18181b'}
-                        onChange={(e) => updateThemeColor(colorKey, e.target.value)}
-                        className="h-7 w-10 cursor-pointer rounded border border-zinc-200"
-                      />
-                    </label>
-                  ),
-                )}
+                {(
+                  ['primary', 'secondary', 'accent', 'background', 'text'] as const
+                ).map((colorKey) => (
+                  <label
+                    key={colorKey}
+                    className="flex items-center justify-between text-xs"
+                  >
+                    <span className="capitalize font-medium">{colorKey}</span>
+                    <input
+                      type="color"
+                      value={website.theme?.colors?.[colorKey] ?? '#10261c'}
+                      onChange={(e) => updateThemeColor(colorKey, e.target.value)}
+                      className="h-7 w-10 cursor-pointer rounded-[4px] border"
+                      style={{ borderColor: 'var(--line-light)' }}
+                    />
+                  </label>
+                ))}
               </div>
             </div>
 
             <div>
-              <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              <h3
+                className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.06em]"
+                style={{ color: 'var(--muted-light)' }}
+              >
                 Site Typography
               </h3>
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs text-zinc-600">
+                  <label
+                    className="block text-xs font-medium"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
                     Heading Font
                   </label>
                   <select
                     value={website.theme?.fonts?.heading ?? 'Inter'}
                     onChange={(e) => updateThemeFont('heading', e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                    className="focus-light mt-1 w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                    style={{ borderColor: 'var(--line-light)' }}
                   >
                     <option value="Inter">Inter (Sans)</option>
                     <option value="Georgia">Georgia (Serif)</option>
@@ -516,13 +564,17 @@ export function LeftSidebar({
                 </div>
 
                 <div>
-                  <label className="block text-xs text-zinc-600">
+                  <label
+                    className="block text-xs font-medium"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
                     Body Font
                   </label>
                   <select
                     value={website.theme?.fonts?.body ?? 'Inter'}
                     onChange={(e) => updateThemeFont('body', e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                    className="focus-light mt-1 w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                    style={{ borderColor: 'var(--line-light)' }}
                   >
                     <option value="Inter">Inter (Sans)</option>
                     <option value="Georgia">Georgia (Serif)</option>

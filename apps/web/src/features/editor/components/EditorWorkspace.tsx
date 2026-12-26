@@ -53,8 +53,6 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
     selectNode,
     hoverNode,
     escapeSelection,
-    setSaveStatus,
-    markSaved,
     undo,
     redo,
     duplicateNode,
@@ -211,7 +209,10 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
 
   if (authLoading || websiteLoading || pagesLoading || pageLoading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-zinc-100 text-sm text-zinc-500">
+      <div
+        className="flex h-screen items-center justify-center text-sm font-medium"
+        style={{ backgroundColor: 'var(--paper)', color: 'var(--muted-light)' }}
+      >
         Loading visual editor...
       </div>
     );
@@ -219,14 +220,17 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
 
   if (!website || !activePage || !document) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center gap-3 bg-zinc-100">
-        <p className="text-sm text-zinc-600">
+      <div
+        className="flex h-screen flex-col items-center justify-center gap-3"
+        style={{ backgroundColor: 'var(--paper)', color: 'var(--ink)' }}
+      >
+        <p className="text-sm" style={{ color: 'var(--muted-light)' }}>
           Unable to load this website or page.
         </p>
         <button
           type="button"
           onClick={() => router.push('/dashboard')}
-          className="rounded-lg bg-zinc-900 px-4 py-2 text-xs font-medium text-white"
+          className="focus-light rounded-[4px] bg-[var(--forest)] px-4 py-2 text-xs font-semibold text-[var(--paper)]"
         >
           Back to Dashboard
         </button>
@@ -246,7 +250,10 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
       : `${BREAKPOINTS[viewport].previewWidth}px`;
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-zinc-100">
+    <div
+      className="flex h-screen flex-col overflow-hidden"
+      style={{ backgroundColor: 'var(--paper)', color: 'var(--ink)' }}
+    >
       <EditorToolbar
         website={website}
         activePage={activePage}
@@ -255,7 +262,14 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
       />
 
       {recoveryDoc ? (
-        <div className="flex items-center justify-between border-b border-blue-200 bg-blue-50 px-4 py-2 text-xs text-blue-900">
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2 text-xs"
+          style={{
+            backgroundColor: 'var(--forest-2)',
+            borderColor: 'var(--line-dark)',
+            color: 'var(--paper)',
+          }}
+        >
           <span>
             Recovered unsaved local changes from your last browser session.
           </span>
@@ -266,7 +280,7 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
                 initPage(websiteId, activePage.id, recoveryDoc, activePage.revision);
                 setRecoveryDoc(null);
               }}
-              className="rounded bg-blue-700 px-2.5 py-1 font-medium text-white"
+              className="focus-dark rounded-[4px] bg-[var(--lime)] px-2.5 py-1 font-semibold text-[var(--ink)] hover:bg-[var(--lime-hover)]"
             >
               Restore Draft
             </button>
@@ -280,7 +294,11 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
                 }
                 setRecoveryDoc(null);
               }}
-              className="rounded border border-blue-300 px-2.5 py-1 font-medium"
+              className="focus-dark rounded-[4px] border px-2.5 py-1 font-semibold"
+              style={{
+                borderColor: 'var(--line-dark)',
+                color: 'var(--paper)',
+              }}
             >
               Discard
             </button>
@@ -289,9 +307,9 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
       ) : null}
 
       {saveStatus === 'conflict' && conflictInfo ? (
-        <div className="flex items-center justify-between border-b border-red-200 bg-red-50 px-4 py-2 text-xs text-red-900">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#9E2A2B]/30 bg-[#FDF2F2] px-4 py-2 text-xs text-[#8B1E20]">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-red-600" />
+            <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>
               A newer revision (v{conflictInfo.latestRevision}) exists on the
               server. Your local edits are preserved.
@@ -301,14 +319,14 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
             <button
               type="button"
               onClick={() => void persistDraft(true)}
-              className="rounded bg-red-700 px-2.5 py-1 font-medium text-white"
+              className="rounded-[4px] bg-[#8B1E20] px-2.5 py-1 font-semibold text-white"
             >
               Keep Local &amp; Overwrite
             </button>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded border border-red-300 px-2.5 py-1 font-medium"
+              className="rounded-[4px] border border-[#9E2A2B]/30 bg-white px-2.5 py-1 font-semibold text-[#8B1E20]"
             >
               Load Server Version
             </button>
@@ -329,10 +347,19 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
         ) : null}
 
         <main className="flex flex-1 flex-col overflow-hidden">
-          <div className="flex h-9 shrink-0 items-center justify-between border-b border-zinc-200 bg-white/80 px-4 text-xs">
-            <nav aria-label="Selection breadcrumb" className="flex items-center gap-1 text-zinc-500">
+          <div
+            className="flex h-9 shrink-0 items-center justify-between border-b bg-white px-4 text-xs"
+            style={{ borderColor: 'var(--line-light)' }}
+          >
+            <nav
+              aria-label="Selection breadcrumb"
+              className="flex items-center gap-1"
+              style={{ color: 'var(--muted-light)' }}
+            >
               {breadcrumb.length === 0 ? (
-                <span>Page Root</span>
+                <span className="font-semibold" style={{ color: 'var(--ink)' }}>
+                  Page Root
+                </span>
               ) : (
                 breadcrumb.map((item, idx) => (
                   <span key={item.id} className="inline-flex items-center gap-1">
@@ -340,9 +367,9 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
                     <button
                       type="button"
                       onClick={() => selectNode(item.id)}
-                      className={`rounded px-1.5 py-0.5 hover:bg-zinc-100 ${
+                      className={`focus-light rounded-[4px] px-1.5 py-0.5 hover:bg-[var(--paper)] ${
                         idx === breadcrumb.length - 1
-                          ? 'font-semibold text-zinc-900'
+                          ? 'font-semibold text-[var(--ink)]'
                           : ''
                       }`}
                     >
@@ -359,7 +386,7 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
                   type="button"
                   title="Move up"
                   onClick={() => reorderNode(selectedNode.id, 'up')}
-                  className="rounded p-1 text-zinc-600 hover:bg-zinc-100"
+                  className="focus-light rounded-[4px] p-1 text-[var(--muted-light)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
@@ -367,7 +394,7 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
                   type="button"
                   title="Move down"
                   onClick={() => reorderNode(selectedNode.id, 'down')}
-                  className="rounded p-1 text-zinc-600 hover:bg-zinc-100"
+                  className="focus-light rounded-[4px] p-1 text-[var(--muted-light)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
@@ -375,7 +402,7 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
                   type="button"
                   title="Duplicate selected"
                   onClick={() => duplicateNode(selectedNode.id)}
-                  className="rounded p-1 text-zinc-600 hover:bg-zinc-100"
+                  className="focus-light rounded-[4px] p-1 text-[var(--muted-light)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
                 >
                   <Copy className="h-3.5 w-3.5" />
                 </button>
@@ -383,7 +410,7 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
                   type="button"
                   title="Delete selected"
                   onClick={() => deleteNode(selectedNode.id)}
-                  className="rounded p-1 text-zinc-600 hover:bg-red-50 hover:text-red-600"
+                  className="focus-light rounded-[4px] p-1 text-[var(--muted-light)] hover:bg-[#FDF2F2] hover:text-[#8B1E20]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -398,6 +425,7 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
               }
             }}
             className="flex-1 overflow-auto p-4 sm:p-8"
+            style={{ backgroundColor: '#DCE6D3' }}
           >
             <div className="mx-auto flex justify-center">
               <div
@@ -406,8 +434,9 @@ export function EditorWorkspace({ websiteId, pageId }: EditorWorkspaceProps) {
                   maxWidth: '100%',
                   transform: zoom === 1 ? undefined : `scale(${zoom})`,
                   transformOrigin: 'top center',
+                  borderColor: 'var(--line-light)',
                 }}
-                className="min-h-[680px] overflow-hidden rounded-xl border border-zinc-300 bg-white shadow-lg transition-all"
+                className="min-h-[680px] overflow-hidden rounded-[6px] border bg-white transition-all"
               >
                 <SiteDocumentRenderer
                   document={document}

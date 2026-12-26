@@ -58,19 +58,29 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
 
   if (isRootSelected || !node) {
     return (
-      <aside className="flex w-80 shrink-0 flex-col border-l border-zinc-200 bg-white">
-        <div className="border-b border-zinc-200 px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+      <aside
+        className="flex w-80 shrink-0 flex-col border-l bg-white"
+        style={{ borderColor: 'var(--line-light)', color: 'var(--ink)' }}
+      >
+        <div
+          className="border-b px-4 py-3"
+          style={{ borderColor: 'var(--line-light)' }}
+        >
+          <p
+            className="text-xs font-semibold uppercase tracking-[0.06em]"
+            style={{ color: 'var(--muted-light)' }}
+          >
             Page Settings
           </p>
-          <p className="mt-0.5 text-sm font-semibold text-zinc-950">
-            Page Root
-          </p>
+          <p className="mt-0.5 text-sm font-semibold">Page Root</p>
         </div>
 
         <div className="space-y-4 p-4">
           <div>
-            <label className="block text-xs font-medium text-zinc-700">
+            <label
+              className="block text-xs font-semibold"
+              style={{ color: 'var(--ink)' }}
+            >
               Page Background Color
             </label>
             <div className="mt-1.5 flex items-center gap-2">
@@ -80,7 +90,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 onChange={(e) =>
                   updatePageSettings({ backgroundColor: e.target.value })
                 }
-                className="h-8 w-10 cursor-pointer rounded border border-zinc-200"
+                className="h-8 w-10 cursor-pointer rounded-[4px] border"
+                style={{ borderColor: 'var(--line-light)' }}
               />
               <input
                 type="text"
@@ -88,13 +99,17 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 onChange={(e) =>
                   updatePageSettings({ backgroundColor: e.target.value })
                 }
-                className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1.5 font-mono text-xs"
+                className="focus-light flex-1 rounded-[4px] border bg-white px-2.5 py-1.5 font-mono text-xs outline-none focus:border-[var(--forest)]"
+                style={{ borderColor: 'var(--line-light)' }}
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-zinc-700">
+            <label
+              className="block text-xs font-semibold"
+              style={{ color: 'var(--ink)' }}
+            >
               Max Content Width (px)
             </label>
             <input
@@ -108,11 +123,19 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                   contentWidth: Number(e.target.value) || 1200,
                 })
               }
-              className="mt-1.5 w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+              className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+              style={{ borderColor: 'var(--line-light)' }}
             />
           </div>
 
-          <p className="rounded-lg bg-zinc-50 p-3 text-xs leading-relaxed text-zinc-500">
+          <p
+            className="rounded-[6px] border p-3 text-xs leading-relaxed"
+            style={{
+              backgroundColor: 'var(--paper)',
+              borderColor: 'var(--line-light)',
+              color: 'var(--muted-light)',
+            }}
+          >
             Click any section, heading, image, or button on the canvas to edit
             its content, typography, colors, and responsive layout.
           </p>
@@ -144,17 +167,24 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
     return (
       <div key={styleKey} className="space-y-1">
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-medium text-zinc-700">
-            {label}
-          </label>
+          <label className="text-[11px] font-semibold">{label}</label>
           <div className="flex items-center gap-1">
             {viewport !== 'desktop' ? (
               <span
-                className={`rounded px-1.5 py-0.5 text-[9px] font-semibold uppercase ${
+                className="rounded-[4px] border px-1.5 py-0.5 text-[9px] font-semibold uppercase"
+                style={
                   overridden
-                    ? 'bg-blue-100 text-blue-700'
-                    : 'bg-zinc-100 text-zinc-500'
-                }`}
+                    ? {
+                        backgroundColor: 'var(--lime)',
+                        borderColor: 'var(--forest)',
+                        color: 'var(--ink)',
+                      }
+                    : {
+                        backgroundColor: 'var(--paper)',
+                        borderColor: 'var(--line-light)',
+                        color: 'var(--muted-light)',
+                      }
+                }
               >
                 {overridden ? 'Overridden' : 'Inherited'}
               </span>
@@ -164,7 +194,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 type="button"
                 title="Reset to inherited value"
                 onClick={() => resetNodeStyleKey(node.id, viewport, styleKey)}
-                className="rounded p-0.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-800"
+                className="focus-light rounded-[4px] p-0.5 text-[var(--muted-light)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
               >
                 <RotateCcw className="h-3 w-3" />
               </button>
@@ -176,20 +206,22 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
           <div className="flex items-center gap-2">
             <input
               type="color"
-              value={typeof val === 'string' && val.startsWith('#') ? val : '#18181b'}
+              value={typeof val === 'string' && val.startsWith('#') ? val : '#10261c'}
               onChange={(e) =>
                 updateNodeStyle(node.id, viewport, { [styleKey]: e.target.value })
               }
-              className="h-7 w-9 cursor-pointer rounded border border-zinc-200"
+              className="h-7 w-9 cursor-pointer rounded-[4px] border"
+              style={{ borderColor: 'var(--line-light)' }}
             />
             <input
               type="text"
               value={val !== undefined ? String(val) : ''}
-              placeholder={placeholder ?? '#18181b'}
+              placeholder={placeholder ?? '#10261c'}
               onChange={(e) =>
                 updateNodeStyle(node.id, viewport, { [styleKey]: e.target.value })
               }
-              className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1 font-mono text-xs outline-none focus:border-zinc-900"
+              className="focus-light flex-1 rounded-[4px] border bg-white px-2.5 py-1 font-mono text-xs outline-none focus:border-[var(--forest)]"
+              style={{ borderColor: 'var(--line-light)' }}
             />
           </div>
         ) : inputType === 'select' && options ? (
@@ -198,7 +230,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
             onChange={(e) =>
               updateNodeStyle(node.id, viewport, { [styleKey]: e.target.value })
             }
-            className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+            className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+            style={{ borderColor: 'var(--line-light)' }}
           >
             <option value="">Default</option>
             {options.map((opt) => (
@@ -218,7 +251,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 [styleKey]: raw === '' ? '' : Number(raw),
               });
             }}
-            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+            className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+            style={{ borderColor: 'var(--line-light)' }}
           />
         ) : (
           <input
@@ -228,7 +262,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
             onChange={(e) =>
               updateNodeStyle(node.id, viewport, { [styleKey]: e.target.value })
             }
-            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+            className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+            style={{ borderColor: 'var(--line-light)' }}
           />
         )}
       </div>
@@ -248,16 +283,15 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
     if (field.type === 'textarea') {
       return (
         <div key={field.key} className="space-y-1">
-          <label className="block text-xs font-medium text-zinc-700">
-            {field.label}
-          </label>
+          <label className="block text-xs font-semibold">{field.label}</label>
           <textarea
             rows={3}
             value={typeof currentVal === 'string' ? currentVal : ''}
             onChange={(e) =>
               updateNodeProps(node.id, { [field.key]: e.target.value })
             }
-            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+            className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+            style={{ borderColor: 'var(--line-light)' }}
           />
         </div>
       );
@@ -266,15 +300,14 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
     if (field.type === 'select' && field.options) {
       return (
         <div key={field.key} className="space-y-1">
-          <label className="block text-xs font-medium text-zinc-700">
-            {field.label}
-          </label>
+          <label className="block text-xs font-semibold">{field.label}</label>
           <select
             value={currentVal !== undefined ? String(currentVal) : ''}
             onChange={(e) =>
               updateNodeProps(node.id, { [field.key]: e.target.value })
             }
-            className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+            className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+            style={{ borderColor: 'var(--line-light)' }}
           >
             {field.options.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -290,7 +323,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
       return (
         <label
           key={field.key}
-          className="flex items-center justify-between rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-700"
+          className="flex items-center justify-between rounded-[4px] border px-3 py-2 text-xs font-semibold"
+          style={{ borderColor: 'var(--line-light)' }}
         >
           <span>{field.label}</span>
           <input
@@ -299,7 +333,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
             onChange={(e) =>
               updateNodeProps(node.id, { [field.key]: e.target.checked })
             }
-            className="h-4 w-4 accent-zinc-900"
+            className="h-4 w-4 accent-[var(--forest)]"
           />
         </label>
       );
@@ -308,17 +342,16 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
     if (field.type === 'color') {
       return (
         <div key={field.key} className="space-y-1">
-          <label className="block text-xs font-medium text-zinc-700">
-            {field.label}
-          </label>
+          <label className="block text-xs font-semibold">{field.label}</label>
           <div className="flex items-center gap-2">
             <input
               type="color"
-              value={typeof currentVal === 'string' ? currentVal : '#09090b'}
+              value={typeof currentVal === 'string' ? currentVal : '#10261c'}
               onChange={(e) =>
                 updateNodeProps(node.id, { [field.key]: e.target.value })
               }
-              className="h-7 w-9 cursor-pointer rounded border border-zinc-200"
+              className="h-7 w-9 cursor-pointer rounded-[4px] border"
+              style={{ borderColor: 'var(--line-light)' }}
             />
             <input
               type="text"
@@ -326,7 +359,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
               onChange={(e) =>
                 updateNodeProps(node.id, { [field.key]: e.target.value })
               }
-              className="flex-1 rounded-lg border border-zinc-200 px-2.5 py-1 font-mono text-xs"
+              className="focus-light flex-1 rounded-[4px] border bg-white px-2.5 py-1 font-mono text-xs outline-none focus:border-[var(--forest)]"
+              style={{ borderColor: 'var(--line-light)' }}
             />
           </div>
         </div>
@@ -336,9 +370,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
     if (field.type === 'number') {
       return (
         <div key={field.key} className="space-y-1">
-          <label className="block text-xs font-medium text-zinc-700">
-            {field.label}
-          </label>
+          <label className="block text-xs font-semibold">{field.label}</label>
           <input
             type="number"
             step={field.key === 'overlayOpacity' ? '0.05' : '1'}
@@ -348,7 +380,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
             onChange={(e) =>
               updateNodeProps(node.id, { [field.key]: Number(e.target.value) })
             }
-            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+            className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+            style={{ borderColor: 'var(--line-light)' }}
           />
         </div>
       );
@@ -358,9 +391,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
       const urlValue = typeof currentVal === 'string' ? currentVal : '';
       return (
         <div key={field.key} className="space-y-1.5">
-          <label className="block text-xs font-medium text-zinc-700">
-            {field.label}
-          </label>
+          <label className="block text-xs font-semibold">{field.label}</label>
           <input
             type="url"
             value={urlValue}
@@ -368,7 +399,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
             onChange={(e) =>
               updateNodeProps(node.id, { [field.key]: e.target.value })
             }
-            className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+            className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+            style={{ borderColor: 'var(--line-light)' }}
           />
           <button
             type="button"
@@ -380,7 +412,12 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 currentUrl: urlValue,
               })
             }
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800 hover:bg-zinc-100"
+            className="focus-light inline-flex w-full items-center justify-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-semibold transition-colors hover:border-[var(--forest)]"
+            style={{
+              borderColor: 'var(--line-light)',
+              backgroundColor: 'var(--paper)',
+              color: 'var(--ink)',
+            }}
           >
             <ImageIcon className="h-3.5 w-3.5" />
             Choose or Upload {field.mediaKind === 'video' ? 'Video' : 'Image'}
@@ -391,16 +428,15 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
 
     return (
       <div key={field.key} className="space-y-1">
-        <label className="block text-xs font-medium text-zinc-700">
-          {field.label}
-        </label>
+        <label className="block text-xs font-semibold">{field.label}</label>
         <input
           type="text"
           value={typeof currentVal === 'string' ? currentVal : ''}
           onChange={(e) =>
             updateNodeProps(node.id, { [field.key]: e.target.value })
           }
-          className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs outline-none focus:border-zinc-900"
+          className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+          style={{ borderColor: 'var(--line-light)' }}
         />
       </div>
     );
@@ -417,31 +453,53 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
 
   return (
     <>
-      <aside className="flex w-80 shrink-0 flex-col border-l border-zinc-200 bg-white">
-        <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
+      <aside
+        className="flex w-80 shrink-0 flex-col border-l bg-white"
+        style={{ borderColor: 'var(--line-light)', color: 'var(--ink)' }}
+      >
+        <div
+          className="flex items-center justify-between border-b px-4 py-3"
+          style={{ borderColor: 'var(--line-light)' }}
+        >
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+            <p
+              className="text-[10px] font-semibold uppercase tracking-[0.06em]"
+              style={{ color: 'var(--muted-light)' }}
+            >
               Selected Component
             </p>
-            <p className="text-sm font-semibold text-zinc-950">
+            <p className="text-sm font-semibold">
               {def?.displayName ?? node.type}
             </p>
           </div>
-          <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-medium capitalize text-zinc-600">
+          <span
+            className="rounded-[4px] border px-2 py-0.5 text-[10px] font-semibold capitalize"
+            style={{
+              backgroundColor: 'var(--paper)',
+              borderColor: 'var(--line-light)',
+              color: 'var(--ink)',
+            }}
+          >
             {viewport}
           </span>
         </div>
 
-        <div className="grid grid-cols-4 border-b border-zinc-200 bg-zinc-50/70 p-1">
+        <div
+          className="grid grid-cols-4 border-b p-1"
+          style={{
+            borderColor: 'var(--line-light)',
+            backgroundColor: 'var(--paper)',
+          }}
+        >
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setInspectorTab(tab.id)}
-              className={`rounded-lg py-1.5 text-xs font-medium transition ${
+              className={`focus-light rounded-[4px] py-1.5 text-xs font-semibold transition-colors ${
                 inspectorTab === tab.id
-                  ? 'bg-white text-zinc-950 shadow-sm'
-                  : 'text-zinc-500 hover:text-zinc-900'
+                  ? 'bg-[var(--forest)] text-[var(--lime)]'
+                  : 'text-[var(--muted-light)] hover:text-[var(--ink)]'
               }`}
             >
               {tab.label}
@@ -453,7 +511,10 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
           {inspectorTab === 'content' ? (
             <div className="space-y-4">
               {(def?.fields ?? []).length === 0 ? (
-                <p className="text-xs text-zinc-500">
+                <p
+                  className="text-xs leading-relaxed"
+                  style={{ color: 'var(--muted-light)' }}
+                >
                   This container groups child elements. Use Style or Layout tabs
                   to customize its appearance.
                 </p>
@@ -465,9 +526,19 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
 
           {inspectorTab === 'style' ? (
             <div className="space-y-5">
-              <div className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-[11px] text-zinc-600">
+              <div
+                className="rounded-[4px] border px-3 py-2 text-[11px]"
+                style={{
+                  borderColor: 'var(--line-light)',
+                  backgroundColor: 'var(--paper)',
+                  color: 'var(--muted-light)',
+                }}
+              >
                 Editing{' '}
-                <strong className="text-zinc-900 capitalize">
+                <strong
+                  className="capitalize"
+                  style={{ color: 'var(--ink)' }}
+                >
                   {viewport === 'desktop'
                     ? 'Desktop (Base)'
                     : `${viewport} override`}
@@ -478,10 +549,13 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
               </div>
 
               <div className="space-y-3">
-                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <h4
+                  className="text-[11px] font-semibold uppercase tracking-[0.06em]"
+                  style={{ color: 'var(--muted-light)' }}
+                >
                   Colors
                 </h4>
-                {renderStyleInput('Text Color', 'color', 'color', undefined, '#09090b')}
+                {renderStyleInput('Text Color', 'color', 'color', undefined, '#10261c')}
                 {renderStyleInput(
                   'Background Color',
                   'backgroundColor',
@@ -492,8 +566,14 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
               </div>
 
               {def?.supportsTypography ? (
-                <div className="space-y-3 border-t border-zinc-100 pt-4">
-                  <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <div
+                  className="space-y-3 border-t pt-4"
+                  style={{ borderColor: 'var(--line-light)' }}
+                >
+                  <h4
+                    className="text-[11px] font-semibold uppercase tracking-[0.06em]"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
                     Typography
                   </h4>
                   {renderStyleInput('Font Family', 'fontFamily', 'select', [
@@ -522,8 +602,14 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 </div>
               ) : null}
 
-              <div className="space-y-3 border-t border-zinc-100 pt-4">
-                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+              <div
+                className="space-y-3 border-t pt-4"
+                style={{ borderColor: 'var(--line-light)' }}
+              >
+                <h4
+                  className="text-[11px] font-semibold uppercase tracking-[0.06em]"
+                  style={{ color: 'var(--muted-light)' }}
+                >
                   Spacing (px)
                 </h4>
                 <div className="grid grid-cols-2 gap-2">
@@ -536,8 +622,14 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 </div>
               </div>
 
-              <div className="space-y-3 border-t border-zinc-100 pt-4">
-                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+              <div
+                className="space-y-3 border-t pt-4"
+                style={{ borderColor: 'var(--line-light)' }}
+              >
+                <h4
+                  className="text-[11px] font-semibold uppercase tracking-[0.06em]"
+                  style={{ color: 'var(--muted-light)' }}
+                >
                   Border &amp; Effects
                 </h4>
                 <div className="grid grid-cols-2 gap-2">
@@ -558,7 +650,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
           {inspectorTab === 'layout' ? (
             <div className="space-y-4">
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-zinc-700">
+                <label className="block text-xs font-semibold">
                   Layout Mode
                 </label>
                 <select
@@ -568,7 +660,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                       mode: e.target.value as LayoutMode,
                     })
                   }
-                  className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                  className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                  style={{ borderColor: 'var(--line-light)' }}
                 >
                   <option value="flow">Normal Flow</option>
                   <option value="flex">Flexbox</option>
@@ -578,9 +671,9 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
               </div>
 
               {layoutMode === 'absolute' ? (
-                <div className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 p-3">
-                  <div className="flex items-start gap-2 text-xs text-amber-900">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <div className="space-y-3 rounded-[6px] border border-[#B45309]/40 bg-[#FFFBEB] p-3">
+                  <div className="flex items-start gap-2 text-xs text-[#78350F]">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B45309]" />
                     <p>
                       Absolute positioning can overflow on smaller screens. Verify
                       Tablet &amp; Mobile viewports.
@@ -588,7 +681,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] text-amber-900">
+                      <label className="block text-[11px] font-medium text-[#78350F]">
                         X Offset (px)
                       </label>
                       <input
@@ -599,11 +692,11 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                             x: Number(e.target.value),
                           })
                         }
-                        className="mt-1 w-full rounded border border-amber-300 bg-white px-2 py-1 text-xs"
+                        className="mt-1 w-full rounded-[4px] border border-[#B45309]/40 bg-white px-2 py-1 text-xs"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-amber-900">
+                      <label className="block text-[11px] font-medium text-[#78350F]">
                         Y Offset (px)
                       </label>
                       <input
@@ -614,7 +707,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                             y: Number(e.target.value),
                           })
                         }
-                        className="mt-1 w-full rounded border border-amber-300 bg-white px-2 py-1 text-xs"
+                        className="mt-1 w-full rounded-[4px] border border-[#B45309]/40 bg-white px-2 py-1 text-xs"
                       />
                     </div>
                   </div>
@@ -622,7 +715,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
               ) : null}
 
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-zinc-700">
+                <label className="block text-xs font-semibold">
                   Container Width
                 </label>
                 <select
@@ -632,7 +725,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                       containerWidth: e.target.value as 'contained' | 'full',
                     })
                   }
-                  className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                  className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                  style={{ borderColor: 'var(--line-light)' }}
                 >
                   <option value="contained">Contained (Max Width)</option>
                   <option value="full">Full Width</option>
@@ -641,7 +735,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-zinc-700">
+                  <label className="block text-xs font-semibold">
                     Direction
                   </label>
                   <select
@@ -651,7 +745,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                         flexDirection: e.target.value as 'row' | 'column',
                       })
                     }
-                    className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                    className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                    style={{ borderColor: 'var(--line-light)' }}
                   >
                     <option value="column">Stack (Column)</option>
                     <option value="row">Row</option>
@@ -659,9 +754,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-zinc-700">
-                    Gap (px)
-                  </label>
+                  <label className="block text-xs font-semibold">Gap (px)</label>
                   <input
                     type="number"
                     min={0}
@@ -670,14 +763,15 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                     onChange={(e) =>
                       updateNodeLayout(node.id, { gap: Number(e.target.value) })
                     }
-                    className="w-full rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs"
+                    className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                    style={{ borderColor: 'var(--line-light)' }}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-zinc-700">
+                  <label className="block text-xs font-semibold">
                     Justify Content
                   </label>
                   <select
@@ -687,7 +781,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                         justifyContent: e.target.value,
                       })
                     }
-                    className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                    className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                    style={{ borderColor: 'var(--line-light)' }}
                   >
                     <option value="flex-start">Start</option>
                     <option value="center">Center</option>
@@ -697,7 +792,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-zinc-700">
+                  <label className="block text-xs font-semibold">
                     Align Items
                   </label>
                   <select
@@ -705,7 +800,8 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                     onChange={(e) =>
                       updateNodeLayout(node.id, { alignItems: e.target.value })
                     }
-                    className="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs"
+                    className="focus-light w-full rounded-[4px] border bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[var(--forest)]"
+                    style={{ borderColor: 'var(--line-light)' }}
                   >
                     <option value="stretch">Stretch</option>
                     <option value="flex-start">Top / Start</option>
@@ -722,7 +818,10 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
           {inspectorTab === 'advanced' ? (
             <div className="space-y-5">
               <div>
-                <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <h4
+                  className="mb-2 text-[11px] font-semibold uppercase tracking-[0.06em]"
+                  style={{ color: 'var(--muted-light)' }}
+                >
                   Responsive Visibility
                 </h4>
                 <div className="space-y-2">
@@ -732,16 +831,15 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                       return (
                         <label
                           key={bp}
-                          className="flex items-center justify-between rounded-lg border border-zinc-200 px-3 py-2 text-xs"
+                          className="flex items-center justify-between rounded-[4px] border px-3 py-2 text-xs font-medium"
+                          style={{ borderColor: 'var(--line-light)' }}
                         >
-                          <span className="capitalize text-zinc-700">
-                            Visible on {bp}
-                          </span>
+                          <span className="capitalize">Visible on {bp}</span>
                           <input
                             type="checkbox"
                             checked={!isHidden}
                             onChange={() => toggleNodeVisibility(node.id, bp)}
-                            className="h-4 w-4 accent-zinc-900"
+                            className="h-4 w-4 accent-[var(--forest)]"
                           />
                         </label>
                       );
@@ -750,14 +848,21 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 </div>
               </div>
 
-              <div className="space-y-2 border-t border-zinc-100 pt-4">
-                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+              <div
+                className="space-y-2 border-t pt-4"
+                style={{ borderColor: 'var(--line-light)' }}
+              >
+                <h4
+                  className="text-[11px] font-semibold uppercase tracking-[0.06em]"
+                  style={{ color: 'var(--muted-light)' }}
+                >
                   Element Actions
                 </h4>
                 <button
                   type="button"
                   onClick={() => duplicateNode(node.id)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-medium text-zinc-800 hover:bg-zinc-50"
+                  className="focus-light flex w-full items-center justify-center gap-2 rounded-[4px] border bg-white px-3 py-2 text-xs font-semibold transition-colors hover:bg-[var(--paper)]"
+                  style={{ borderColor: 'var(--line-light)' }}
                 >
                   <Copy className="h-3.5 w-3.5" />
                   Duplicate Component
@@ -765,7 +870,7 @@ export function InspectorPanel({ websiteId }: InspectorPanelProps) {
                 <button
                   type="button"
                   onClick={() => deleteNode(node.id)}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 hover:bg-red-100"
+                  className="focus-light flex w-full items-center justify-center gap-2 rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-3 py-2 text-xs font-semibold text-[#8B1E20] hover:bg-[#FCE8E8]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete Component

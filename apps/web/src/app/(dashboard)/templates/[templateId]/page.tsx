@@ -32,7 +32,10 @@ export default function TemplateDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="py-16 text-center text-sm text-zinc-500">
+      <div
+        className="py-16 text-center text-sm"
+        style={{ color: 'var(--muted-light)' }}
+      >
         Loading template preview...
       </div>
     );
@@ -40,11 +43,17 @@ export default function TemplateDetailPage() {
 
   if (isError || !template) {
     return (
-      <div className="rounded-2xl border border-zinc-200 bg-white p-12 text-center">
-        <p className="text-sm text-zinc-600">Template not found.</p>
+      <div
+        className="rounded-[6px] border bg-white p-12 text-center"
+        style={{ borderColor: 'var(--line-light)' }}
+      >
+        <p className="text-sm" style={{ color: 'var(--muted-light)' }}>
+          Template not found.
+        </p>
         <Link
           href="/templates"
-          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-900 underline"
+          className="focus-light mt-4 inline-flex items-center gap-1.5 rounded-[4px] text-sm font-semibold underline underline-offset-4"
+          style={{ color: 'var(--ink)' }}
         >
           Back to templates
         </Link>
@@ -80,24 +89,40 @@ export default function TemplateDetailPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        className="flex flex-col gap-4 rounded-[6px] border bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
+        style={{ borderColor: 'var(--line-light)' }}
+      >
         <div>
           <Link
             href="/templates"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900"
+            className="focus-light inline-flex items-center gap-1.5 rounded-[4px] text-xs font-semibold"
+            style={{ color: 'var(--muted-light)' }}
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All templates
           </Link>
-          <div className="mt-2 flex items-center gap-3">
-            <h1 className="text-xl font-semibold text-zinc-950">
+          <div className="mt-2 flex flex-wrap items-center gap-3">
+            <h1
+              className="text-xl font-semibold tracking-[-0.02em]"
+              style={{ color: 'var(--ink)' }}
+            >
               {template.name}
             </h1>
-            <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700">
+            <span
+              className="rounded-[4px] border px-2.5 py-0.5 text-xs font-semibold"
+              style={{
+                backgroundColor: 'var(--paper)',
+                borderColor: 'var(--line-light)',
+                color: 'var(--ink)',
+              }}
+            >
               {template.category}
             </span>
           </div>
-          <p className="mt-1 text-sm text-zinc-500">{template.description}</p>
+          <p className="mt-1 text-sm" style={{ color: 'var(--muted-light)' }}>
+            {template.description}
+          </p>
         </div>
 
         <form
@@ -110,12 +135,16 @@ export default function TemplateDetailPage() {
             onChange={(e) => setSiteName(e.target.value)}
             placeholder="Your business name"
             aria-label="Your business name"
-            className="rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-900"
+            className="focus-light rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+            style={{
+              borderColor: 'var(--line-light)',
+              color: 'var(--ink)',
+            }}
           />
           <button
             type="submit"
             disabled={useTemplateMutation.isPending}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-60"
+            className="focus-light ease-atelier inline-flex items-center justify-center gap-2 rounded-[4px] bg-[var(--lime)] px-4 py-2 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--lime-hover)] disabled:opacity-60"
           >
             {useTemplateMutation.isPending ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -127,22 +156,25 @@ export default function TemplateDetailPage() {
       </div>
 
       {errorMessage ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
+        <p className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-4 py-2.5 text-sm text-[#8B1E20]">
           {errorMessage}
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-200 bg-white px-4 py-2.5">
-        <div className="flex items-center gap-1.5">
+      <div
+        className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border bg-white px-4 py-2.5"
+        style={{ borderColor: 'var(--line-light)' }}
+      >
+        <div className="flex flex-wrap items-center gap-1.5">
           {template.pages.map((page, idx) => (
             <button
               key={page.slug}
               type="button"
               onClick={() => setSelectedPageIdx(idx)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+              className={`focus-light rounded-[4px] px-3 py-1.5 text-xs font-semibold transition-colors ${
                 selectedPageIdx === idx
-                  ? 'bg-zinc-900 text-white'
-                  : 'text-zinc-600 hover:bg-zinc-100'
+                  ? 'bg-[var(--forest)] text-[var(--lime)]'
+                  : 'text-[var(--muted-light)] hover:bg-[var(--paper)] hover:text-[var(--ink)]'
               }`}
             >
               {page.name}
@@ -150,15 +182,18 @@ export default function TemplateDetailPage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-1 rounded-lg border border-zinc-200 p-0.5">
+        <div
+          className="flex items-center gap-1 rounded-[4px] border p-0.5"
+          style={{ borderColor: 'var(--line-light)' }}
+        >
           <button
             type="button"
             onClick={() => setViewport('desktop')}
             aria-label="Desktop preview"
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${
+            className={`focus-light inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-xs font-semibold ${
               viewport === 'desktop'
-                ? 'bg-zinc-900 text-white'
-                : 'text-zinc-600 hover:bg-zinc-100'
+                ? 'bg-[var(--forest)] text-[var(--lime)]'
+                : 'text-[var(--muted-light)] hover:bg-[var(--paper)]'
             }`}
           >
             <Monitor className="h-3.5 w-3.5" />
@@ -168,10 +203,10 @@ export default function TemplateDetailPage() {
             type="button"
             onClick={() => setViewport('mobile')}
             aria-label="Mobile preview"
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium ${
+            className={`focus-light inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 text-xs font-semibold ${
               viewport === 'mobile'
-                ? 'bg-zinc-900 text-white'
-                : 'text-zinc-600 hover:bg-zinc-100'
+                ? 'bg-[var(--forest)] text-[var(--lime)]'
+                : 'text-[var(--muted-light)] hover:bg-[var(--paper)]'
             }`}
           >
             <Smartphone className="h-3.5 w-3.5" />
@@ -180,10 +215,17 @@ export default function TemplateDetailPage() {
         </div>
       </div>
 
-      <div className="flex justify-center rounded-2xl border border-zinc-200 bg-zinc-100 p-4 sm:p-8">
+      <div
+        className="flex justify-center rounded-[6px] border p-4 sm:p-8"
+        style={{
+          backgroundColor: 'var(--forest-2)',
+          borderColor: 'var(--line-dark)',
+        }}
+      >
         <div
-          className="overflow-hidden rounded-xl border border-zinc-300 bg-white shadow-lg transition-all"
+          className="overflow-hidden rounded-[6px] border bg-white transition-all"
           style={{
+            borderColor: 'var(--line-light)',
             width: viewport === 'mobile' ? 390 : '100%',
             maxWidth: viewport === 'mobile' ? 390 : 1240,
           }}

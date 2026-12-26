@@ -26,7 +26,10 @@ export default function PreviewWebsiteRedirectPage() {
   }, [pages, isError, websiteId, router]);
 
   return (
-    <div className="flex h-screen items-center justify-center bg-zinc-100 text-sm text-zinc-500">
+    <div
+      className="flex h-screen items-center justify-center text-sm font-medium"
+      style={{ backgroundColor: 'var(--paper)', color: 'var(--muted-light)' }}
+    >
       Loading preview...
     </div>
   );

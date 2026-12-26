@@ -2,9 +2,10 @@
 
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
-import { Layers, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useForgotPassword } from '@/features/auth/use-auth';
 import { ApiError } from '@/lib/api-client';
+import { AuthShell } from '../_components/AuthShell';
 
 export default function ForgotPasswordPage() {
   const forgotMutation = useForgotPassword();
@@ -35,89 +36,90 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
-        <Link
-          href="/"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900"
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-white">
-            <Layers className="h-4 w-4" />
-          </span>
-          AtelierBuilder
-        </Link>
-
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-950">
-          Reset your password
-        </h1>
-        <p className="mt-1.5 text-sm text-zinc-500">
-          Enter your email address and we will issue a password reset token.
-        </p>
-
-        <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-4">
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-zinc-700"
-            >
-              Email address
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
-              className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
-            />
-          </div>
-
-          {errorMessage ? (
-            <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              {errorMessage}
-            </p>
-          ) : null}
-
-          {resultMessage ? (
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm text-emerald-800">
-              <p>{resultMessage}</p>
-              {devToken ? (
-                <div className="mt-2 border-t border-emerald-200 pt-2 text-xs">
-                  <p className="font-medium">Development reset link:</p>
-                  <Link
-                    href={`/reset-password?token=${encodeURIComponent(devToken)}`}
-                    className="mt-1 inline-block break-all font-mono underline"
-                  >
-                    Continue to reset password
-                  </Link>
-                </div>
-              ) : null}
-            </div>
-          ) : null}
-
-          <button
-            type="submit"
-            disabled={forgotMutation.isPending}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-60"
-          >
-            {forgotMutation.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : null}
-            Send reset instructions
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-zinc-500">
+    <AuthShell
+      title="Reset your password"
+      subtitle="Enter your email address and we will issue a password reset token."
+      footer={
+        <>
           Remembered your password?{' '}
           <Link
             href="/login"
-            className="font-medium text-zinc-900 hover:underline"
+            className="focus-light rounded-[4px] font-semibold underline underline-offset-4"
+            style={{ color: 'var(--ink)' }}
           >
             Back to sign in
           </Link>
-        </p>
-      </div>
-    </main>
+        </>
+      }
+    >
+      <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-4">
+        <div>
+          <label
+            htmlFor="email"
+            className="block text-sm font-semibold"
+            style={{ color: 'var(--ink)' }}
+          >
+            Email address
+          </label>
+          <input
+            id="email"
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@company.com"
+            className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2.5 text-sm outline-none transition-colors"
+            style={{
+              borderColor: 'var(--line-light)',
+              color: 'var(--ink)',
+            }}
+          />
+        </div>
+
+        {errorMessage ? (
+          <p className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-3 py-2 text-sm text-[#8B1E20]">
+            {errorMessage}
+          </p>
+        ) : null}
+
+        {resultMessage ? (
+          <div
+            className="rounded-[4px] border px-3 py-2.5 text-sm"
+            style={{
+              borderColor: 'var(--forest)',
+              backgroundColor: 'var(--paper)',
+              color: 'var(--ink)',
+            }}
+          >
+            <p>{resultMessage}</p>
+            {devToken ? (
+              <div
+                className="mt-2 border-t pt-2 text-xs"
+                style={{ borderColor: 'var(--line-light)' }}
+              >
+                <p className="font-semibold">Development reset link:</p>
+                <Link
+                  href={`/reset-password?token=${encodeURIComponent(devToken)}`}
+                  className="focus-light mt-1 inline-block break-all rounded-[4px] font-mono underline"
+                >
+                  Continue to reset password
+                </Link>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        <button
+          type="submit"
+          disabled={forgotMutation.isPending}
+          className="focus-light ease-atelier inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-[var(--lime)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--lime-hover)] disabled:opacity-60"
+        >
+          {forgotMutation.isPending ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : null}
+          Send reset instructions
+        </button>
+      </form>
+    </AuthShell>
   );
 }

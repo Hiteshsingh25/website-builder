@@ -1,16 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
-import {
-  ArrowRight,
-  Eye,
-  Loader2,
-  Search,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { ArrowRight, Eye, Loader2, Search, X } from 'lucide-react';
 import type { TemplateSummary } from '@/features/templates/api';
 import {
   useTemplateCategories,
@@ -65,42 +59,57 @@ export default function TemplatesLibraryPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div
+        className="flex flex-col gap-5 border-b pb-6 sm:flex-row sm:items-end sm:justify-between"
+        style={{ borderColor: 'var(--line-light)' }}
+      >
         <div>
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-            <Sparkles className="h-3.5 w-3.5" />
+          <p
+            className="text-xs font-semibold uppercase tracking-[0.08em]"
+            style={{ color: 'var(--muted-light)' }}
+          >
             Template Library
           </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-950">
+          <h1
+            className="mt-1 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl"
+            style={{ color: 'var(--ink)' }}
+          >
             Start from a category-crafted template
           </h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1.5 text-sm" style={{ color: 'var(--muted-light)' }}>
             Every section, heading, image, video background, and button is fully
             editable once created.
           </p>
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
+          <Search
+            className="pointer-events-none absolute left-3 top-2.5 h-4 w-4"
+            style={{ color: 'var(--muted-light)' }}
+          />
           <input
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search templates..."
             aria-label="Search templates"
-            className="w-full rounded-lg border border-zinc-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-zinc-900"
+            className="focus-light w-full rounded-[4px] border bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[var(--forest)]"
+            style={{
+              borderColor: 'var(--line-light)',
+              color: 'var(--ink)',
+            }}
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
         <button
           type="button"
           onClick={() => setSelectedCategory('All')}
-          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+          className={`focus-light ease-atelier shrink-0 rounded-[4px] border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 ${
             selectedCategory === 'All'
-              ? 'bg-zinc-900 text-white'
-              : 'border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50'
+              ? 'border-[var(--forest)] bg-[var(--forest)] text-[var(--lime)]'
+              : 'border-[var(--line-light)] bg-white text-[var(--ink)] hover:border-[var(--forest)]'
           }`}
         >
           All Categories
@@ -110,10 +119,10 @@ export default function TemplatesLibraryPage() {
             key={cat.name}
             type="button"
             onClick={() => setSelectedCategory(cat.name)}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+            className={`focus-light ease-atelier shrink-0 rounded-[4px] border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 ${
               selectedCategory === cat.name
-                ? 'bg-zinc-900 text-white'
-                : 'border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50'
+                ? 'border-[var(--forest)] bg-[var(--forest)] text-[var(--lime)]'
+                : 'border-[var(--line-light)] bg-white text-[var(--ink)] hover:border-[var(--forest)]'
             }`}
           >
             {cat.name} ({cat.count})
@@ -126,13 +135,17 @@ export default function TemplatesLibraryPage() {
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div
               key={item}
-              className="h-80 animate-pulse rounded-2xl border border-zinc-200 bg-white"
+              className="h-80 animate-pulse rounded-[6px] border bg-white"
+              style={{ borderColor: 'var(--line-light)' }}
             />
           ))}
         </div>
       ) : templates.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-200 bg-white p-12 text-center">
-          <p className="text-sm text-zinc-500">
+        <div
+          className="rounded-[6px] border bg-white p-12 text-center"
+          style={{ borderColor: 'var(--line-light)' }}
+        >
+          <p className="text-sm" style={{ color: 'var(--muted-light)' }}>
             No templates matched your current filter.
           </p>
         </div>
@@ -141,34 +154,61 @@ export default function TemplatesLibraryPage() {
           {templates.map((tpl) => (
             <article
               key={tpl.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:border-zinc-300"
+              className="flex flex-col overflow-hidden rounded-[6px] border bg-white transition-colors hover:border-[var(--forest)]"
+              style={{ borderColor: 'var(--line-light)' }}
             >
-              <div className="relative h-48 overflow-hidden border-b border-zinc-100 bg-zinc-100">
+              <div
+                className="relative h-48 overflow-hidden border-b"
+                style={{
+                  borderColor: 'var(--line-light)',
+                  backgroundColor: 'var(--forest)',
+                }}
+              >
                 {tpl.previewImages[0] ? (
-                  <img
+                  <Image
                     src={tpl.previewImages[0]}
                     alt={tpl.name}
-                    className="h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-300 hover:scale-[1.02]"
                   />
                 ) : null}
-                <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-zinc-800 shadow-sm">
+                <span
+                  className="absolute left-3 top-3 rounded-[4px] border px-2.5 py-0.5 text-xs font-semibold"
+                  style={{
+                    backgroundColor: 'var(--forest)',
+                    borderColor: 'var(--line-dark)',
+                    color: 'var(--lime)',
+                  }}
+                >
                   {tpl.category}
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <h2 className="text-base font-semibold text-zinc-950">
+                  <h2
+                    className="text-base font-semibold"
+                    style={{ color: 'var(--ink)' }}
+                  >
                     {tpl.name}
                   </h2>
-                  <p className="mt-1.5 line-clamp-2 text-sm text-zinc-500">
+                  <p
+                    className="mt-1.5 line-clamp-2 text-sm"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
                     {tpl.description}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {tpl.pageNames.map((page) => (
                       <span
                         key={page}
-                        className="rounded bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600"
+                        className="rounded-[4px] border px-2 py-0.5 text-[11px] font-medium"
+                        style={{
+                          backgroundColor: 'var(--paper)',
+                          borderColor: 'var(--line-light)',
+                          color: 'var(--muted-light)',
+                        }}
                       >
                         {page}
                       </span>
@@ -176,10 +216,17 @@ export default function TemplatesLibraryPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center gap-2 border-t border-zinc-100 pt-4">
+                <div
+                  className="mt-5 flex items-center gap-2 border-t pt-4"
+                  style={{ borderColor: 'var(--line-light)' }}
+                >
                   <Link
                     href={`/templates/${tpl.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50"
+                    className="focus-light inline-flex items-center gap-1.5 rounded-[4px] border bg-white px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-[var(--paper)]"
+                    style={{
+                      borderColor: 'var(--line-light)',
+                      color: 'var(--ink)',
+                    }}
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Preview
@@ -191,7 +238,7 @@ export default function TemplatesLibraryPage() {
                       setBusinessName(`${tpl.name} Site`);
                       setChosenTemplate(tpl);
                     }}
-                    className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-zinc-800"
+                    className="focus-light ease-atelier ml-auto inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--lime)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--lime-hover)]"
                   >
                     Use Template
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -204,14 +251,29 @@ export default function TemplatesLibraryPage() {
       )}
 
       {chosenTemplate ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: 'rgba(16, 38, 28, 0.65)' }}
+        >
+          <div
+            className="w-full max-w-md rounded-[6px] border bg-white p-6"
+            style={{ borderColor: 'var(--line-light)' }}
+          >
+            <div
+              className="flex items-center justify-between border-b pb-4"
+              style={{ borderColor: 'var(--line-light)' }}
+            >
               <div>
-                <p className="text-xs font-medium text-zinc-500">
+                <p
+                  className="text-xs font-semibold uppercase tracking-[0.06em]"
+                  style={{ color: 'var(--muted-light)' }}
+                >
                   {chosenTemplate.category}
                 </p>
-                <h2 className="text-lg font-semibold text-zinc-950">
+                <h2
+                  className="mt-0.5 text-lg font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Use {chosenTemplate.name}
                 </h2>
               </div>
@@ -219,7 +281,7 @@ export default function TemplatesLibraryPage() {
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setChosenTemplate(null)}
-                className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+                className="focus-light rounded-[4px] p-1 text-[var(--muted-light)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -232,7 +294,8 @@ export default function TemplatesLibraryPage() {
               <div>
                 <label
                   htmlFor="tpl-site-name"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Your business or website name
                 </label>
@@ -243,12 +306,16 @@ export default function TemplatesLibraryPage() {
                   minLength={2}
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-900"
+                  className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 />
               </div>
 
               {errorMessage ? (
-                <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                <p className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-3 py-2 text-sm text-[#8B1E20]">
                   {errorMessage}
                 </p>
               ) : null}
@@ -257,14 +324,18 @@ export default function TemplatesLibraryPage() {
                 <button
                   type="button"
                   onClick={() => setChosenTemplate(null)}
-                  className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                  className="focus-light rounded-[4px] border bg-white px-4 py-2 text-sm font-semibold hover:bg-[var(--paper)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={useTemplateMutation.isPending}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
+                  className="focus-light inline-flex items-center gap-2 rounded-[4px] bg-[var(--lime)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--lime-hover)] disabled:opacity-60"
                 >
                   {useTemplateMutation.isPending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

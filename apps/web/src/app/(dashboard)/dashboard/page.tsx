@@ -50,13 +50,11 @@ export default function DashboardPage() {
   );
   const [actionError, setActionError] = useState<string | null>(null);
 
-  // Create form state
   const [name, setName] = useState('');
   const [category, setCategory] = useState<string>(BUSINESS_CATEGORIES[0]);
   const [description, setDescription] = useState('');
   const [location, setLocation] = useState('');
 
-  // Settings form state
   const [settingsName, setSettingsName] = useState('');
   const [settingsSlug, setSettingsSlug] = useState('');
   const [settingsCategory, setSettingsCategory] = useState('');
@@ -145,27 +143,37 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        className="flex flex-col gap-5 border-b pb-6 sm:flex-row sm:items-end sm:justify-between"
+        style={{ borderColor: 'var(--line-light)' }}
+      >
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-950">
+          <h1
+            className="text-2xl font-semibold tracking-[-0.025em] sm:text-3xl"
+            style={{ color: 'var(--ink)' }}
+          >
             Your Websites
           </h1>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1.5 text-sm" style={{ color: 'var(--muted-light)' }}>
             Create, customize, preview, and publish websites from one workspace.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/templates"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:bg-zinc-50"
+            className="focus-light ease-atelier inline-flex items-center justify-center gap-2 rounded-[4px] border bg-white px-4 py-2.5 text-sm font-semibold transition-colors duration-200 hover:border-[var(--forest)]"
+            style={{
+              borderColor: 'var(--line-light)',
+              color: 'var(--ink)',
+            }}
           >
             <Sparkles className="h-4 w-4" />
             Browse Templates
           </Link>
           <Link
             href="/websites/new"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-zinc-800"
+            className="focus-light ease-atelier inline-flex items-center justify-center gap-2 rounded-[4px] bg-[var(--lime)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--lime-hover)]"
           >
             <Plus className="h-4 w-4" />
             Create Website
@@ -174,7 +182,7 @@ export default function DashboardPage() {
       </div>
 
       {actionError && !showCreateModal && !editingWebsite ? (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-4 py-3 text-sm text-[#8B1E20]">
           {actionError}
         </div>
       ) : null}
@@ -184,32 +192,48 @@ export default function DashboardPage() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="h-72 animate-pulse rounded-2xl border border-zinc-200 bg-white"
+              className="h-72 animate-pulse rounded-[6px] border bg-white"
+              style={{ borderColor: 'var(--line-light)' }}
             />
           ))}
         </div>
       ) : isError ? (
-        <div className="rounded-2xl border border-red-200 bg-white p-8 text-center">
-          <p className="text-sm font-medium text-red-700">
+        <div className="rounded-[6px] border border-[#9E2A2B]/30 bg-white p-8 text-center">
+          <p className="text-sm font-semibold text-[#8B1E20]">
             Failed to load your websites. Please refresh the page.
           </p>
         </div>
       ) : websites.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-16 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700">
+        <div
+          className="rounded-[6px] border border-dashed bg-white px-6 py-16 text-center"
+          style={{ borderColor: 'var(--line-light)' }}
+        >
+          <div
+            className="mx-auto flex h-12 w-12 items-center justify-center rounded-[6px]"
+            style={{
+              backgroundColor: 'var(--forest)',
+              color: 'var(--lime)',
+            }}
+          >
             <Globe className="h-6 w-6" />
           </div>
-          <h2 className="mt-4 text-lg font-semibold text-zinc-950">
+          <h2
+            className="mt-4 text-lg font-semibold"
+            style={{ color: 'var(--ink)' }}
+          >
             Create your first website
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-zinc-500">
+          <p
+            className="mx-auto mt-2 max-w-md text-sm leading-relaxed"
+            style={{ color: 'var(--muted-light)' }}
+          >
             Start with your business name and category, customize any section in
             the visual editor, and publish directly to your platform URL.
           </p>
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800"
+            className="focus-light ease-atelier mt-6 inline-flex items-center gap-2 rounded-[4px] bg-[var(--lime)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--lime-hover)]"
           >
             <Plus className="h-4 w-4" />
             Create your first website
@@ -220,60 +244,99 @@ export default function DashboardPage() {
           {websites.map((site) => (
             <article
               key={site.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:border-zinc-300"
+              className="flex flex-col overflow-hidden rounded-[6px] border bg-white transition-colors hover:border-[var(--forest)]"
+              style={{ borderColor: 'var(--line-light)' }}
             >
               <div
-                className="relative flex h-40 flex-col justify-between border-b border-zinc-100 p-5"
+                className="relative flex h-40 flex-col justify-between border-b p-5"
                 style={{
+                  borderColor: 'var(--line-light)',
                   backgroundColor:
-                    site.theme?.colors?.secondary ?? '#f4f4f5',
+                    site.theme?.colors?.secondary ?? '#d8e3cf',
                 }}
               >
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-medium text-zinc-700 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="rounded-[4px] border bg-white px-2.5 py-0.5 text-xs font-semibold"
+                    style={{
+                      borderColor: 'var(--line-light)',
+                      color: 'var(--ink)',
+                    }}
+                  >
                     {site.category}
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
+                    className="rounded-[4px] border px-2.5 py-0.5 text-xs font-semibold capitalize"
+                    style={
                       site.status === 'published'
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-amber-100 text-amber-800'
-                    }`}
+                        ? {
+                            backgroundColor: 'var(--lime)',
+                            borderColor: 'var(--forest)',
+                            color: 'var(--ink)',
+                          }
+                        : {
+                            backgroundColor: 'var(--paper)',
+                            borderColor: 'var(--line-light)',
+                            color: 'var(--muted-light)',
+                          }
+                    }
                   >
                     {site.status}
                   </span>
                 </div>
 
                 <div>
-                  <div className="h-2.5 w-24 rounded bg-zinc-900/20" />
-                  <div className="mt-2 h-2 w-40 rounded bg-zinc-900/10" />
+                  <div
+                    className="h-2.5 w-24 rounded-[2px]"
+                    style={{ backgroundColor: 'rgba(16, 38, 28, 0.28)' }}
+                  />
+                  <div
+                    className="mt-2 h-2 w-40 rounded-[2px]"
+                    style={{ backgroundColor: 'rgba(16, 38, 28, 0.14)' }}
+                  />
                 </div>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <h2 className="text-base font-semibold text-zinc-950">
+                  <h2
+                    className="text-base font-semibold"
+                    style={{ color: 'var(--ink)' }}
+                  >
                     {site.name}
                   </h2>
-                  <p className="mt-1 flex items-center gap-1.5 font-mono text-xs text-zinc-500">
+                  <p
+                    className="mt-1 flex items-center gap-1.5 font-mono text-xs"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
                     <span>/site/{site.slug}</span>
                   </p>
-                  <p className="mt-2 text-xs text-zinc-400">
+                  <p
+                    className="mt-2 text-xs"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
                     Updated {new Date(site.updatedAt).toLocaleDateString()}
                   </p>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-4">
+                <div
+                  className="mt-5 flex flex-wrap items-center gap-2 border-t pt-4"
+                  style={{ borderColor: 'var(--line-light)' }}
+                >
                   <a
                     href={`/editor/${site.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-zinc-800"
+                    className="focus-light inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--forest)] px-3 py-1.5 text-xs font-semibold text-[var(--paper)] transition-colors hover:bg-[var(--forest-2)]"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                     Edit
                   </a>
                   <a
                     href={`/preview/${site.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50"
+                    className="focus-light inline-flex items-center gap-1.5 rounded-[4px] border bg-white px-2.5 py-1.5 text-xs font-semibold transition-colors hover:bg-[var(--paper)]"
+                    style={{
+                      borderColor: 'var(--line-light)',
+                      color: 'var(--ink)',
+                    }}
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Preview
@@ -283,7 +346,11 @@ export default function DashboardPage() {
                       href={`/site/${site.slug}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50"
+                      className="focus-light inline-flex items-center gap-1.5 rounded-[4px] border bg-white px-2.5 py-1.5 text-xs font-semibold transition-colors hover:bg-[var(--paper)]"
+                      style={{
+                        borderColor: 'var(--line-light)',
+                        color: 'var(--ink)',
+                      }}
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       Live
@@ -296,7 +363,7 @@ export default function DashboardPage() {
                       title="Duplicate website"
                       aria-label={`Duplicate ${site.name}`}
                       onClick={() => void handleDuplicate(site.id)}
-                      className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900"
+                      className="focus-light rounded-[4px] p-1.5 text-[var(--muted-light)] transition-colors hover:bg-[var(--paper)] hover:text-[var(--ink)]"
                     >
                       <Copy className="h-4 w-4" />
                     </button>
@@ -305,7 +372,7 @@ export default function DashboardPage() {
                       title="Website settings"
                       aria-label={`Settings for ${site.name}`}
                       onClick={() => openSettings(site)}
-                      className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900"
+                      className="focus-light rounded-[4px] p-1.5 text-[var(--muted-light)] transition-colors hover:bg-[var(--paper)] hover:text-[var(--ink)]"
                     >
                       <Settings className="h-4 w-4" />
                     </button>
@@ -314,7 +381,7 @@ export default function DashboardPage() {
                       title="Delete website"
                       aria-label={`Delete ${site.name}`}
                       onClick={() => void handleDelete(site)}
-                      className="rounded-lg p-1.5 text-zinc-500 transition hover:bg-red-50 hover:text-red-600"
+                      className="focus-light rounded-[4px] p-1.5 text-[var(--muted-light)] transition-colors hover:bg-[#FDF2F2] hover:text-[#8B1E20]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -327,17 +394,29 @@ export default function DashboardPage() {
       )}
 
       {showCreateModal ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-4">
-              <h2 className="text-lg font-semibold text-zinc-950">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: 'rgba(16, 38, 28, 0.65)' }}
+        >
+          <div
+            className="w-full max-w-lg rounded-[6px] border bg-white p-6"
+            style={{ borderColor: 'var(--line-light)' }}
+          >
+            <div
+              className="flex items-center justify-between border-b pb-4"
+              style={{ borderColor: 'var(--line-light)' }}
+            >
+              <h2
+                className="text-lg font-semibold"
+                style={{ color: 'var(--ink)' }}
+              >
                 Create a new website
               </h2>
               <button
                 type="button"
                 aria-label="Close create website dialog"
                 onClick={() => setShowCreateModal(false)}
-                className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+                className="focus-light rounded-[4px] p-1 text-[var(--muted-light)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -350,7 +429,8 @@ export default function DashboardPage() {
               <div>
                 <label
                   htmlFor="site-name"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Business or website name
                 </label>
@@ -362,14 +442,19 @@ export default function DashboardPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Harbor Bistro"
-                  className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-900"
+                  className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="site-category"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Business category
                 </label>
@@ -377,7 +462,11 @@ export default function DashboardPage() {
                   id="site-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900"
+                  className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 >
                   {BUSINESS_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -390,10 +479,16 @@ export default function DashboardPage() {
               <div>
                 <label
                   htmlFor="site-description"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Short description{' '}
-                  <span className="font-normal text-zinc-400">(optional)</span>
+                  <span
+                    className="font-normal"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
+                    (optional)
+                  </span>
                 </label>
                 <textarea
                   id="site-description"
@@ -401,17 +496,27 @@ export default function DashboardPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Tell visitors what makes your business unique."
-                  className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-900"
+                  className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="site-location"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Location{' '}
-                  <span className="font-normal text-zinc-400">(optional)</span>
+                  <span
+                    className="font-normal"
+                    style={{ color: 'var(--muted-light)' }}
+                  >
+                    (optional)
+                  </span>
                 </label>
                 <input
                   id="site-location"
@@ -419,12 +524,16 @@ export default function DashboardPage() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Austin, TX"
-                  className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-900"
+                  className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 />
               </div>
 
               {actionError ? (
-                <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                <p className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-3 py-2 text-sm text-[#8B1E20]">
                   {actionError}
                 </p>
               ) : null}
@@ -433,14 +542,18 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                  className="focus-light rounded-[4px] border bg-white px-4 py-2 text-sm font-semibold hover:bg-[var(--paper)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createWebsite.isPending}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
+                  className="focus-light inline-flex items-center gap-2 rounded-[4px] bg-[var(--lime)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--lime-hover)] disabled:opacity-60"
                 >
                   {createWebsite.isPending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -454,17 +567,29 @@ export default function DashboardPage() {
       ) : null}
 
       {editingWebsite ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/40 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-4">
-              <h2 className="text-lg font-semibold text-zinc-950">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: 'rgba(16, 38, 28, 0.65)' }}
+        >
+          <div
+            className="w-full max-w-lg rounded-[6px] border bg-white p-6"
+            style={{ borderColor: 'var(--line-light)' }}
+          >
+            <div
+              className="flex items-center justify-between border-b pb-4"
+              style={{ borderColor: 'var(--line-light)' }}
+            >
+              <h2
+                className="text-lg font-semibold"
+                style={{ color: 'var(--ink)' }}
+              >
                 Website Settings
               </h2>
               <button
                 type="button"
                 aria-label="Close settings dialog"
                 onClick={() => setEditingWebsite(null)}
-                className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+                className="focus-light rounded-[4px] p-1 text-[var(--muted-light)] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -477,7 +602,8 @@ export default function DashboardPage() {
               <div>
                 <label
                   htmlFor="edit-name"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Website name
                 </label>
@@ -487,19 +613,34 @@ export default function DashboardPage() {
                   required
                   value={settingsName}
                   onChange={(e) => setSettingsName(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-900"
+                  className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="edit-slug"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Platform slug
                 </label>
-                <div className="mt-1.5 flex items-center rounded-lg border border-zinc-300 focus-within:border-zinc-900">
-                  <span className="border-r border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-500">
+                <div
+                  className="mt-1.5 flex items-center rounded-[4px] border focus-within:border-[var(--forest)]"
+                  style={{ borderColor: 'var(--line-light)' }}
+                >
+                  <span
+                    className="border-r px-3 py-2 text-xs font-medium"
+                    style={{
+                      borderColor: 'var(--line-light)',
+                      backgroundColor: 'var(--paper)',
+                      color: 'var(--muted-light)',
+                    }}
+                  >
                     /site/
                   </span>
                   <input
@@ -508,7 +649,8 @@ export default function DashboardPage() {
                     required
                     value={settingsSlug}
                     onChange={(e) => setSettingsSlug(e.target.value)}
-                    className="w-full rounded-r-lg px-3 py-2 font-mono text-sm outline-none"
+                    className="w-full rounded-r-[4px] px-3 py-2 font-mono text-sm outline-none"
+                    style={{ color: 'var(--ink)' }}
                   />
                 </div>
               </div>
@@ -516,7 +658,8 @@ export default function DashboardPage() {
               <div>
                 <label
                   htmlFor="edit-category"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Category
                 </label>
@@ -524,7 +667,11 @@ export default function DashboardPage() {
                   id="edit-category"
                   value={settingsCategory}
                   onChange={(e) => setSettingsCategory(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900"
+                  className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 >
                   {BUSINESS_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -537,7 +684,8 @@ export default function DashboardPage() {
               <div>
                 <label
                   htmlFor="edit-description"
-                  className="block text-sm font-medium text-zinc-700"
+                  className="block text-sm font-semibold"
+                  style={{ color: 'var(--ink)' }}
                 >
                   Description
                 </label>
@@ -546,12 +694,16 @@ export default function DashboardPage() {
                   rows={2}
                   value={settingsDescription}
                   onChange={(e) => setSettingsDescription(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-zinc-900"
+                  className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2 text-sm outline-none focus:border-[var(--forest)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 />
               </div>
 
               {actionError ? (
-                <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                <p className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-3 py-2 text-sm text-[#8B1E20]">
                   {actionError}
                 </p>
               ) : null}
@@ -560,14 +712,18 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setEditingWebsite(null)}
-                  className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                  className="focus-light rounded-[4px] border bg-white px-4 py-2 text-sm font-semibold hover:bg-[var(--paper)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={updateWebsite.isPending}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-60"
+                  className="focus-light inline-flex items-center gap-2 rounded-[4px] bg-[var(--lime)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--lime-hover)] disabled:opacity-60"
                 >
                   {updateWebsite.isPending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />

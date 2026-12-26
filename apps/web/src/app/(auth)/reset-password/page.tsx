@@ -3,9 +3,10 @@
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useState, type FormEvent } from 'react';
-import { Layers, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useResetPassword } from '@/features/auth/use-auth';
 import { ApiError } from '@/lib/api-client';
+import { AuthShell } from '../_components/AuthShell';
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -41,7 +42,8 @@ function ResetPasswordForm() {
       <div>
         <label
           htmlFor="token"
-          className="block text-sm font-medium text-zinc-700"
+          className="block text-sm font-semibold"
+          style={{ color: 'var(--ink)' }}
         >
           Reset token
         </label>
@@ -52,14 +54,19 @@ function ResetPasswordForm() {
           value={token}
           onChange={(e) => setToken(e.target.value)}
           placeholder="Paste your reset token"
-          className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 font-mono text-xs text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+          className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2.5 font-mono text-xs outline-none transition-colors"
+          style={{
+            borderColor: 'var(--line-light)',
+            color: 'var(--ink)',
+          }}
         />
       </div>
 
       <div>
         <label
           htmlFor="newPassword"
-          className="block text-sm font-medium text-zinc-700"
+          className="block text-sm font-semibold"
+          style={{ color: 'var(--ink)' }}
         >
           New password
         </label>
@@ -71,18 +78,29 @@ function ResetPasswordForm() {
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           placeholder="At least 8 characters"
-          className="mt-1.5 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+          className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3 py-2.5 text-sm outline-none transition-colors"
+          style={{
+            borderColor: 'var(--line-light)',
+            color: 'var(--ink)',
+          }}
         />
       </div>
 
       {errorMessage ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-3 py-2 text-sm text-[#8B1E20]">
           {errorMessage}
         </p>
       ) : null}
 
       {successMessage ? (
-        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p
+          className="rounded-[4px] border px-3 py-2 text-sm"
+          style={{
+            borderColor: 'var(--forest)',
+            backgroundColor: 'var(--paper)',
+            color: 'var(--ink)',
+          }}
+        >
           {successMessage}
         </p>
       ) : null}
@@ -90,7 +108,7 @@ function ResetPasswordForm() {
       <button
         type="submit"
         disabled={resetMutation.isPending}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-60"
+        className="focus-light ease-atelier inline-flex w-full items-center justify-center gap-2 rounded-[4px] bg-[var(--lime)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--lime-hover)] disabled:opacity-60"
       >
         {resetMutation.isPending ? (
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -103,31 +121,28 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
+    <AuthShell
+      title="Choose a new password"
+      subtitle="Enter your reset token and choose a new password."
+      footer={
         <Link
-          href="/"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900"
+          href="/login"
+          className="focus-light rounded-[4px] font-semibold underline underline-offset-4"
+          style={{ color: 'var(--ink)' }}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-white">
-            <Layers className="h-4 w-4" />
-          </span>
-          AtelierBuilder
+          Back to sign in
         </Link>
-
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-950">
-          Choose a new password
-        </h1>
-        <p className="mt-1.5 text-sm text-zinc-500">
-          Enter your reset token and choose a new password.
-        </p>
-
-        <Suspense
-          fallback={<p className="mt-6 text-sm text-zinc-500">Loading...</p>}
-        >
-          <ResetPasswordForm />
-        </Suspense>
-      </div>
-    </main>
+      }
+    >
+      <Suspense
+        fallback={
+          <p className="mt-6 text-sm" style={{ color: 'var(--muted-light)' }}>
+            Loading...
+          </p>
+        }
+      >
+        <ResetPasswordForm />
+      </Suspense>
+    </AuthShell>
   );
 }

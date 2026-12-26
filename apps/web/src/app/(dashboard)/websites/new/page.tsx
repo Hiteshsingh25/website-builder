@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -83,20 +84,30 @@ export default function NewWebsiteWizardPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex items-end justify-between gap-4">
         <div>
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900"
+            className="focus-light inline-flex items-center gap-1.5 rounded-[4px] text-xs font-semibold"
+            style={{ color: 'var(--muted-light)' }}
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to dashboard
           </Link>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950">
+          <h1
+            className="mt-2 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl"
+            style={{ color: 'var(--ink)' }}
+          >
             Create a new website
           </h1>
         </div>
-        <span className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700">
+        <span
+          className="rounded-[4px] border bg-white px-3 py-1 text-xs font-semibold"
+          style={{
+            borderColor: 'var(--line-light)',
+            color: 'var(--ink)',
+          }}
+        >
           Step {step} of 4
         </span>
       </div>
@@ -105,28 +116,40 @@ export default function NewWebsiteWizardPage() {
         {[1, 2, 3, 4].map((num) => (
           <div
             key={num}
-            className={`h-1.5 rounded-full transition ${
-              num <= step ? 'bg-zinc-900' : 'bg-zinc-200'
-            }`}
+            className="h-1.5 rounded-[2px] transition-colors"
+            style={{
+              backgroundColor:
+                num <= step ? 'var(--forest)' : 'rgba(16, 38, 28, 0.16)',
+            }}
           />
         ))}
       </div>
 
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
+      <section
+        className="rounded-[6px] border bg-white p-6 sm:p-8"
+        style={{ borderColor: 'var(--line-light)' }}
+      >
         {step === 1 ? (
           <div className="space-y-5">
             <div>
-              <h2 className="text-lg font-semibold text-zinc-950">
+              <h2
+                className="text-lg font-semibold"
+                style={{ color: 'var(--ink)' }}
+              >
                 What is your business or website called?
               </h2>
-              <p className="mt-1 text-sm text-zinc-500">
+              <p
+                className="mt-1 text-sm"
+                style={{ color: 'var(--muted-light)' }}
+              >
                 You can rename your website and customize its URL anytime.
               </p>
             </div>
             <div>
               <label
                 htmlFor="wizard-name"
-                className="block text-sm font-medium text-zinc-700"
+                className="block text-sm font-semibold"
+                style={{ color: 'var(--ink)' }}
               >
                 Website / Business Name
               </label>
@@ -137,7 +160,11 @@ export default function NewWebsiteWizardPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Harbor Street Bistro"
-                className="mt-2 w-full rounded-xl border border-zinc-300 px-4 py-3 text-base outline-none focus:border-zinc-900"
+                className="focus-light mt-2 w-full rounded-[4px] border bg-white px-4 py-3 text-base outline-none focus:border-[var(--forest)]"
+                style={{
+                  borderColor: 'var(--line-light)',
+                  color: 'var(--ink)',
+                }}
               />
             </div>
             <div className="flex justify-end pt-2">
@@ -145,7 +172,7 @@ export default function NewWebsiteWizardPage() {
                 type="button"
                 disabled={name.trim().length < 2}
                 onClick={() => setStep(2)}
-                className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:opacity-40"
+                className="focus-light ease-atelier inline-flex items-center gap-2 rounded-[4px] bg-[var(--lime)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors duration-200 hover:bg-[var(--lime-hover)] disabled:opacity-40"
               >
                 Continue
                 <ArrowRight className="h-4 w-4" />
@@ -157,10 +184,16 @@ export default function NewWebsiteWizardPage() {
         {step === 2 ? (
           <div className="space-y-5">
             <div>
-              <h2 className="text-lg font-semibold text-zinc-950">
+              <h2
+                className="text-lg font-semibold"
+                style={{ color: 'var(--ink)' }}
+              >
                 Choose your business category
               </h2>
-              <p className="mt-1 text-sm text-zinc-500">
+              <p
+                className="mt-1 text-sm"
+                style={{ color: 'var(--muted-light)' }}
+              >
                 We will recommend tailored templates with relevant sections and
                 copy.
               </p>
@@ -174,14 +207,19 @@ export default function NewWebsiteWizardPage() {
                     key={cat}
                     type="button"
                     onClick={() => setCategory(cat)}
-                    className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-sm font-medium transition ${
+                    className={`focus-light flex items-center justify-between rounded-[4px] border px-4 py-3 text-left text-sm font-semibold transition-colors ${
                       active
-                        ? 'border-zinc-900 bg-zinc-900 text-white'
-                        : 'border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300 hover:bg-zinc-50'
+                        ? 'border-[var(--forest)] bg-[var(--forest)] text-[var(--paper)]'
+                        : 'border-[var(--line-light)] bg-white text-[var(--ink)] hover:border-[var(--forest)]'
                     }`}
                   >
                     <span>{cat}</span>
-                    {active ? <Check className="h-4 w-4" /> : null}
+                    {active ? (
+                      <Check
+                        className="h-4 w-4 shrink-0"
+                        style={{ color: 'var(--lime)' }}
+                      />
+                    ) : null}
                   </button>
                 );
               })}
@@ -191,14 +229,18 @@ export default function NewWebsiteWizardPage() {
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                className="focus-light rounded-[4px] border bg-white px-4 py-2 text-sm font-semibold hover:bg-[var(--paper)]"
+                style={{
+                  borderColor: 'var(--line-light)',
+                  color: 'var(--ink)',
+                }}
               >
                 Back
               </button>
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800"
+                className="focus-light inline-flex items-center gap-2 rounded-[4px] bg-[var(--lime)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--lime-hover)]"
               >
                 Continue
                 <ArrowRight className="h-4 w-4" />
@@ -210,10 +252,16 @@ export default function NewWebsiteWizardPage() {
         {step === 3 ? (
           <div className="space-y-5">
             <div>
-              <h2 className="text-lg font-semibold text-zinc-950">
+              <h2
+                className="text-lg font-semibold"
+                style={{ color: 'var(--ink)' }}
+              >
                 Optional business details
               </h2>
-              <p className="mt-1 text-sm text-zinc-500">
+              <p
+                className="mt-1 text-sm"
+                style={{ color: 'var(--muted-light)' }}
+              >
                 Add a short summary and location now, or skip and fill them in
                 inside the editor.
               </p>
@@ -222,7 +270,8 @@ export default function NewWebsiteWizardPage() {
             <div>
               <label
                 htmlFor="wizard-desc"
-                className="block text-sm font-medium text-zinc-700"
+                className="block text-sm font-semibold"
+                style={{ color: 'var(--ink)' }}
               >
                 Short description (optional)
               </label>
@@ -232,14 +281,19 @@ export default function NewWebsiteWizardPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="What do you offer and who do you serve?"
-                className="mt-1.5 w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-zinc-900"
+                className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[var(--forest)]"
+                style={{
+                  borderColor: 'var(--line-light)',
+                  color: 'var(--ink)',
+                }}
               />
             </div>
 
             <div>
               <label
                 htmlFor="wizard-location"
-                className="block text-sm font-medium text-zinc-700"
+                className="block text-sm font-semibold"
+                style={{ color: 'var(--ink)' }}
               >
                 Location (optional)
               </label>
@@ -249,7 +303,11 @@ export default function NewWebsiteWizardPage() {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g. Seattle, WA"
-                className="mt-1.5 w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm outline-none focus:border-zinc-900"
+                className="focus-light mt-1.5 w-full rounded-[4px] border bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[var(--forest)]"
+                style={{
+                  borderColor: 'var(--line-light)',
+                  color: 'var(--ink)',
+                }}
               />
             </div>
 
@@ -257,7 +315,11 @@ export default function NewWebsiteWizardPage() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                className="focus-light rounded-[4px] border bg-white px-4 py-2 text-sm font-semibold hover:bg-[var(--paper)]"
+                style={{
+                  borderColor: 'var(--line-light)',
+                  color: 'var(--ink)',
+                }}
               >
                 Back
               </button>
@@ -265,14 +327,15 @@ export default function NewWebsiteWizardPage() {
                 <button
                   type="button"
                   onClick={() => setStep(4)}
-                  className="rounded-lg px-4 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-100"
+                  className="focus-light rounded-[4px] px-4 py-2 text-sm font-semibold hover:bg-[var(--paper)]"
+                  style={{ color: 'var(--muted-light)' }}
                 >
                   Skip for now
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(4)}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800"
+                  className="focus-light inline-flex items-center gap-2 rounded-[4px] bg-[var(--lime)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--lime-hover)]"
                 >
                   Choose Template
                   <ArrowRight className="h-4 w-4" />
@@ -286,17 +349,24 @@ export default function NewWebsiteWizardPage() {
           <div className="space-y-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-lg font-semibold text-zinc-950">
+                <h2
+                  className="text-lg font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Select a template for {name}
                 </h2>
-                <p className="mt-1 text-sm text-zinc-500">
+                <p
+                  className="mt-1 text-sm"
+                  style={{ color: 'var(--muted-light)' }}
+                >
                   Showing {showAllCategories ? 'all' : category} templates.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAllCategories((prev) => !prev)}
-                className="text-xs font-medium text-zinc-700 underline"
+                className="focus-light self-start rounded-[4px] text-xs font-semibold underline underline-offset-4 sm:self-auto"
+                style={{ color: 'var(--ink)' }}
               >
                 {showAllCategories
                   ? `Show only ${category}`
@@ -305,7 +375,10 @@ export default function NewWebsiteWizardPage() {
             </div>
 
             {templatesLoading ? (
-              <div className="py-12 text-center text-sm text-zinc-500">
+              <div
+                className="py-12 text-center text-sm"
+                style={{ color: 'var(--muted-light)' }}
+              >
                 Loading templates...
               </div>
             ) : (
@@ -317,34 +390,58 @@ export default function NewWebsiteWizardPage() {
                       key={tpl.id}
                       type="button"
                       onClick={() => setSelectedTemplateId(tpl.id)}
-                      className={`overflow-hidden rounded-xl border text-left transition ${
+                      className={`focus-light overflow-hidden rounded-[6px] border text-left transition-colors ${
                         selected
-                          ? 'border-zinc-900 ring-2 ring-zinc-900/20'
-                          : 'border-zinc-200 hover:border-zinc-300'
+                          ? 'border-[var(--forest)] ring-2 ring-[var(--lime)]'
+                          : 'border-[var(--line-light)] hover:border-[var(--forest)]'
                       }`}
                     >
-                      <div className="relative h-36 bg-zinc-100">
+                      <div
+                        className="relative h-36 border-b"
+                        style={{
+                          backgroundColor: 'var(--forest)',
+                          borderColor: 'var(--line-light)',
+                        }}
+                      >
                         {tpl.previewImages[0] ? (
-                          <img
+                          <Image
                             src={tpl.previewImages[0]}
                             alt={tpl.name}
-                            className="h-full w-full object-cover"
+                            fill
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            className="object-cover"
                           />
                         ) : null}
                         {selected ? (
-                          <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-zinc-900 text-white">
+                          <span
+                            className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-[4px] border"
+                            style={{
+                              backgroundColor: 'var(--lime)',
+                              borderColor: 'var(--forest)',
+                              color: 'var(--ink)',
+                            }}
+                          >
                             <Check className="h-3.5 w-3.5" />
                           </span>
                         ) : null}
                       </div>
                       <div className="p-4">
-                        <p className="text-xs font-medium text-zinc-500">
+                        <p
+                          className="text-xs font-semibold uppercase tracking-[0.04em]"
+                          style={{ color: 'var(--muted-light)' }}
+                        >
                           {tpl.category}
                         </p>
-                        <h3 className="mt-0.5 text-sm font-semibold text-zinc-950">
+                        <h3
+                          className="mt-0.5 text-sm font-semibold"
+                          style={{ color: 'var(--ink)' }}
+                        >
                           {tpl.name}
                         </h3>
-                        <p className="mt-1 line-clamp-2 text-xs text-zinc-500">
+                        <p
+                          className="mt-1 line-clamp-2 text-xs"
+                          style={{ color: 'var(--muted-light)' }}
+                        >
                           {tpl.description}
                         </p>
                       </div>
@@ -355,16 +452,23 @@ export default function NewWebsiteWizardPage() {
             )}
 
             {errorMessage ? (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+              <p className="rounded-[4px] border border-[#9E2A2B]/30 bg-[#FDF2F2] px-3 py-2 text-sm text-[#8B1E20]">
                 {errorMessage}
               </p>
             ) : null}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4">
+            <div
+              className="flex flex-wrap items-center justify-between gap-3 border-t pt-4"
+              style={{ borderColor: 'var(--line-light)' }}
+            >
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                className="focus-light rounded-[4px] border bg-white px-4 py-2 text-sm font-semibold hover:bg-[var(--paper)]"
+                style={{
+                  borderColor: 'var(--line-light)',
+                  color: 'var(--ink)',
+                }}
               >
                 Back
               </button>
@@ -377,7 +481,11 @@ export default function NewWebsiteWizardPage() {
                     setSelectedTemplateId(null);
                     void handleFinish();
                   }}
-                  className="rounded-lg border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                  className="focus-light rounded-[4px] border bg-white px-4 py-2 text-sm font-semibold hover:bg-[var(--paper)]"
+                  style={{
+                    borderColor: 'var(--line-light)',
+                    color: 'var(--ink)',
+                  }}
                 >
                   Start Blank
                 </button>
@@ -385,7 +493,7 @@ export default function NewWebsiteWizardPage() {
                   type="button"
                   disabled={!selectedTemplateId || isSubmitting}
                   onClick={() => void handleFinish()}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-40"
+                  className="focus-light inline-flex items-center gap-2 rounded-[4px] bg-[var(--lime)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--lime-hover)] disabled:opacity-40"
                 >
                   {isSubmitting ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
